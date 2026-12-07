@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>SUPER ADMIN COMMERCIAL</title>
+<link rel="manifest" href="manifest-admin.json">
+<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fafafa;--surface:#fff;--surface-2:#f9fafb;--surface-3:#f2f4f7;--border:#eaecf0;--border-strong:#d0d5dd;--text:#101828;--text-2:#344054;--muted:#667085;--placeholder:#98a2b3;--accent:#7c3aed;--accent-hover:#6d28d9;--accent-light:#f5f3ff;--success:#12b76a;--success-bg:#ecfdf3;--warning:#f79009;--warning-bg:#fffaeb;--danger:#f04438;--danger-bg:#fef3f2;--sidebar:#0a0a0a;--sidebar-hover:#1a1a1a;--sidebar-active:#262626;--sidebar-text:#8f8f8f;--sidebar-text-hover:#d4d4d4;--sidebar-text-active:#fff;--shadow-xs:0 1px 2px 0 rgba(16,24,40,.05);--shadow-sm:0 1px 3px 0 rgba(16,24,40,.1);--shadow:0 4px 6px -1px rgba(16,24,40,.08);--shadow-md:0 10px 15px -3px rgba(16,24,40,.1);--shadow-lg:0 20px 25px -5px rgba(16,24,40,.12);--shadow-xl:0 25px 50px -12px rgba(16,24,40,.25);--r-sm:5px;--r:7px;--r-md:9px;--r-lg:12px;--r-xl:16px;--font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--fs-xs:clamp(10px,.32vw + 7px,12px);--fs-sm:clamp(11px,.38vw + 8px,13px);--fs-base:clamp(12px,.45vw + 9px,14px);--fs-md:clamp(13px,.5vw + 10px,15px);--fs-lg:clamp(15px,.6vw + 11px,18px);--fs-xl:clamp(18px,.85vw + 13px,24px);--fs-2xl:clamp(22px,1.1vw + 16px,32px);--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-10:40px;--sidebar-w:clamp(220px,16vw,300px);--content-max:clamp(1200px,94vw,1600px);--topbar-h:clamp(56px,6vh,72px);--btn-h:clamp(34px,3.4vh,42px);--touch:clamp(32px,3.2vw,44px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-sans);font-size:var(--fs-base);line-height:1.5;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.011em;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{letter-spacing:-.022em;font-weight:600;color:var(--text);line-height:1.25}
+h1{font-size:var(--fs-xl)}h2{font-size:var(--fs-xl)}h3{font-size:var(--fs-md)}h4{font-size:var(--fs-base)}
+p{color:var(--text-2)}small{font-size:var(--fs-xs);color:var(--muted)}
+code{font-family:var(--font-mono);font-size:.92em}
+.stat-value,[data-numeric]{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;font-size:var(--fs-base)}
+button{cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0 var(--sp-3);height:var(--btn-h);color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums}
+input::placeholder,textarea::placeholder{color:var(--placeholder)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right var(--sp-3) center;background-size:12px;padding-right:var(--sp-8)}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--btn-h);padding:0 var(--sp-4);border-radius:var(--r);font-size:var(--fs-sm);font-weight:500;transition:all .15s;white-space:nowrap;border:1px solid transparent;letter-spacing:-.005em}
+.btn:active{transform:translateY(.5px)}
+.btn-primary{background:var(--text);color:#fff;border-color:var(--text)}
+.btn-primary:hover{background:#1d2939;border-color:#1d2939}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.btn-danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn-danger:hover{background:#d92d20;border-color:#d92d20}
+.btn-success{background:var(--success);color:#fff;border-color:var(--success)}
+.btn-success:hover{background:#039855;border-color:#039855}
+.btn-full{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.login-screen{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:var(--sp-4);background:#0a0a0a;position:relative;overflow:hidden}
+.login-screen::before{content:"";position:absolute;top:-30%;left:-10%;width:60%;height:90%;background:radial-gradient(circle,rgba(124,58,237,.22) 0%,transparent 60%);pointer-events:none}
+.login-screen::after{content:"";position:absolute;bottom:-20%;right:-10%;width:50%;height:80%;background:radial-gradient(circle,rgba(236,72,153,.08) 0%,transparent 60%);pointer-events:none}
+.login-box{position:relative;z-index:1;width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-xl);padding:var(--sp-10);box-shadow:var(--shadow-xl)}
+.login-logo{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-6)}
+.logo-mark{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-md);background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:var(--fs-base);font-weight:700;flex-shrink:0;box-shadow:0 8px 20px rgba(124,58,237,.35)}
+.login-logo h1{font-size:var(--fs-lg);letter-spacing:-.02em;font-weight:600;line-height:1.1}
+.login-logo span{display:block;color:var(--muted);font-size:var(--fs-xs);letter-spacing:.06em;margin-top:4px;font-weight:500;text-transform:uppercase}
+.login-title{margin-bottom:var(--sp-6)}
+.login-title h2{font-size:var(--fs-2xl);margin-bottom:6px;font-weight:600}
+.login-title p{color:var(--muted);font-size:var(--fs-base)}
+.form-group{margin-bottom:var(--sp-4)}
+.form-group label{display:block;margin-bottom:6px;font-size:var(--fs-sm);font-weight:500;color:var(--text-2)}
+.password-box{position:relative}
+.password-box input{padding-right:80px}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;color:var(--muted);font-size:var(--fs-xs);font-weight:500;padding:4px 8px;border-radius:var(--r-sm)}
+.password-toggle:hover{color:var(--text);background:var(--surface-2)}
+.login-error{min-height:20px;margin-top:var(--sp-2);color:var(--danger);font-size:var(--fs-sm);text-align:center;font-weight:500}
+.login-footer{margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:1px solid var(--border);text-align:center}
+.login-footer span{display:block;color:var(--text);font-weight:600;font-size:var(--fs-xs);letter-spacing:.04em;text-transform:uppercase}
+.login-footer small{display:block;margin-top:6px;color:var(--muted);font-size:var(--fs-xs)}
+.mode-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:var(--fs-xs);font-weight:500;margin-bottom:var(--sp-4);background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.mode-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.app-screen{min-height:100vh;display:flex}
+.sidebar{width:var(--sidebar-w);min-width:var(--sidebar-w);background:var(--sidebar);color:var(--sidebar-text);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100;overflow-y:auto;transition:transform .25s;border-right:1px solid #1a1a1a}
+.sidebar::-webkit-scrollbar{width:0}
+.sidebar-brand{padding:var(--sp-5) var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);border-bottom:1px solid #1a1a1a}
+.sidebar-brand .logo-mark{width:32px;height:32px;font-size:10px;border-radius:var(--r-sm)}
+.brand-text strong{display:block;color:#fff;font-size:var(--fs-sm);font-weight:600;letter-spacing:.02em;line-height:1.2}
+.brand-text span{display:block;margin-top:3px;font-size:var(--fs-xs);letter-spacing:.06em;color:#737373;font-weight:500;text-transform:uppercase}
+.sidebar-user{margin:var(--sp-3);padding:var(--sp-2) var(--sp-3);display:flex;align-items:center;gap:var(--sp-2);background:#161616;border-radius:var(--r);border:1px solid #262626}
+.user-avatar,.top-avatar{display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;background:#262626;color:#d4d4d4;font-weight:600;font-size:var(--fs-xs)}
+.user-avatar{width:32px;height:32px}
+.sidebar-user strong{display:block;color:#e5e5e5;font-size:var(--fs-xs);font-weight:500;line-height:1.3;word-break:break-word}
+.sidebar-user span{display:block;color:#737373;font-size:var(--fs-xs);margin-top:1px}
+.sidebar-nav{flex:1;overflow-y:auto;padding:var(--sp-3) var(--sp-2) var(--sp-4)}
+.nav-title{padding:var(--sp-3) var(--sp-3) var(--sp-1);color:#525252;font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.nav-item{width:100%;border:0;background:transparent;color:var(--sidebar-text);display:flex;align-items:center;gap:var(--sp-2);padding:8px var(--sp-3);margin-bottom:1px;border-radius:var(--r-sm);text-align:left;font-size:var(--fs-sm);transition:all .15s;min-height:var(--touch);font-weight:500}
+.nav-item:hover{background:var(--sidebar-hover);color:var(--sidebar-text-hover)}
+.nav-item.active{background:var(--sidebar-active);color:var(--sidebar-text-active)}
+.nav-icon{width:18px;text-align:center;font-size:14px;flex-shrink:0;opacity:.85}
+.nav-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.sidebar-bottom{padding:var(--sp-3);border-top:1px solid #1a1a1a}
+.logout-btn{width:100%;padding:0 var(--sp-3);height:var(--btn-h);border:1px solid #262626;border-radius:var(--r);background:#161616;color:#a3a3a3;font-weight:500;font-size:var(--fs-sm);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.logout-btn:hover{background:rgba(240,68,56,.1);border-color:rgba(240,68,56,.3);color:#fca5a5}
+.main-wrapper{margin-left:var(--sidebar-w);width:calc(100% - var(--sidebar-w));min-height:100vh;display:flex;flex-direction:column}
+.topbar{min-height:var(--topbar-h);padding:0 var(--sp-6);background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);position:sticky;top:0;z-index:50}
+.page-heading h1{font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em}
+.page-heading p{color:var(--muted);font-size:var(--fs-xs);margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:var(--sp-2)}
+.icon-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text-2);font-weight:500;font-size:var(--fs-md);display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.icon-btn:hover{background:var(--surface-2);border-color:var(--border-strong);color:var(--text)}
+.top-user{display:flex;align-items:center;gap:var(--sp-2);padding-left:var(--sp-3);margin-left:var(--sp-1);border-left:1px solid var(--border)}
+.top-avatar{width:32px;height:32px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
+.top-user strong{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--text)}
+.top-user small{display:block;color:var(--muted);font-size:var(--fs-xs);margin-top:1px}
+.mobile-menu-btn{display:none;width:36px;height:36px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);font-size:var(--fs-md);color:var(--text);align-items:center;justify-content:center}
+.main-content{flex:1;padding:var(--sp-6);max-width:var(--content-max);width:100%;margin:0 auto}
+.page-section{display:none;animation:fadeIn .2s ease}
+.page-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page-actions{margin-bottom:var(--sp-5);display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-4);flex-wrap:wrap}
+.page-actions h2{font-size:var(--fs-xl);font-weight:600;margin-bottom:4px}
+.page-actions p{color:var(--muted);font-size:var(--fs-sm)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(180px,18vw,260px),1fr));gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-5);transition:border-color .15s,box-shadow .15s}
+.stat-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-xs)}
+.stat-card.primary{border-left:3px solid var(--accent)}
+.stat-card.success{border-left:3px solid var(--success)}
+.stat-card.warning{border-left:3px solid var(--warning)}
+.stat-card.danger{border-left:3px solid var(--danger)}
+.stat-label{color:var(--muted);font-size:var(--fs-xs);font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+.stat-value{margin-top:var(--sp-2);font-size:var(--fs-2xl);font-weight:600;letter-spacing:-.03em;color:var(--text);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat-note{margin-top:var(--sp-1);color:var(--muted);font-size:var(--fs-xs)}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(300px,36vw,600px),1fr));gap:var(--sp-4);margin-bottom:var(--sp-4)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.panel-header{padding:var(--sp-4) var(--sp-5);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.panel-header h3{font-size:var(--fs-md);font-weight:600}
+.panel-header p{color:var(--muted);font-size:var(--fs-xs);margin-top:2px}
+.item-list{padding:var(--sp-1)}
+.item-row{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.item-row:hover{background:var(--surface-2)}
+.item-row:last-child{border-bottom:0}
+.item-row strong{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--text)}
+.item-row span{display:block;color:var(--muted);font-size:var(--fs-xs);margin-top:2px}
+.item-row .item-value{font-weight:600;color:var(--text);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty-state{padding:var(--sp-10) var(--sp-4);text-align:center;color:var(--muted);font-size:var(--fs-sm)}
+.toolbar{margin-bottom:var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.toolbar input{max-width:clamp(200px,26vw,360px);height:36px}
+.toolbar select{width:auto;min-width:140px;height:36px}
+.table-panel{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.table-wrapper{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:clamp(700px,80vw,1200px)}
+th{padding:var(--sp-3) var(--sp-4);background:var(--surface-2);color:var(--muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;font-weight:500;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border);text-align:left;font-size:var(--fs-sm);vertical-align:middle;color:var(--text-2)}
+td strong{color:var(--text);font-weight:500}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+.table-actions{display:flex;gap:4px;flex-wrap:wrap}
+.table-btn{padding:6px 10px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-2);font-size:var(--fs-xs);font-weight:500;white-space:nowrap;height:28px;display:inline-flex;align-items:center}
+.table-btn:hover{background:var(--surface-2);border-color:var(--border-strong);color:var(--text)}
+.table-btn.danger{color:var(--danger)}
+.table-btn.danger:hover{background:var(--danger-bg);border-color:var(--danger)}
+.table-btn.success{color:var(--success)}
+.table-btn.success:hover{background:var(--success-bg);border-color:var(--success)}
+.pagination{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);padding:var(--sp-4);flex-wrap:wrap;border-top:1px solid var(--border)}
+.pagination button{height:32px;padding:0 var(--sp-3);border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-2);font-weight:500;font-size:var(--fs-xs)}
+.pagination button:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.pagination span{color:var(--muted);font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:var(--fs-xs);font-weight:500;white-space:nowrap}
+.badge.active{background:var(--success-bg);color:var(--success-text)}
+.badge.suspended{background:var(--warning-bg);color:var(--warning-text)}
+.badge.deleted{background:var(--danger-bg);color:var(--danger-text)}
+.badge.owner{background:var(--accent-light);color:var(--accent)}
+.badge.admin{background:#eff8ff;color:#175cd3}
+.badge.member,.badge.viewer{background:var(--surface-2);color:var(--muted)}
+.form-grid{padding:var(--sp-5);display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(220px,22vw,320px),1fr));gap:var(--sp-3)}
+.form-grid .full{grid-column:1/-1}
+.form-grid .form-group{margin-bottom:0}
+.detail-row{display:flex;justify-content:space-between;padding:var(--sp-3) 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);gap:var(--sp-3)}
+.detail-row:last-child{border-bottom:0}
+.detail-row span:first-child{color:var(--muted);flex-shrink:0}
+.detail-row strong{text-align:right;color:var(--text);font-weight:500;word-break:break-word}
+.modal-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--sp-4);background:rgba(16,24,40,.5);backdrop-filter:blur(4px);animation:fadeIn .15s}
+.modal-box{width:100%;max-width:clamp(360px,45vw,720px);max-height:92vh;overflow:hidden;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-xl)}
+.modal-header{padding:var(--sp-4) var(--sp-5);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.modal-header h3{font-size:var(--fs-md);font-weight:600}
+.modal-close{width:32px;height:32px;border-radius:var(--r-sm);background:var(--surface-2);color:var(--muted);font-size:var(--fs-lg);display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--surface-3);color:var(--text)}
+.modal-body{overflow-y:auto;flex:1}
+.modal-footer{padding:var(--sp-3) var(--sp-5);display:flex;justify-content:flex-end;gap:var(--sp-2);border-top:1px solid var(--border);flex-wrap:wrap}
+.toast-container{position:fixed;right:var(--sp-5);bottom:var(--sp-5);z-index:2000;width:min(380px,calc(100% - 2*var(--sp-5)));display:flex;flex-direction:column-reverse;gap:var(--sp-2)}
+.toast{padding:var(--sp-3) var(--sp-4);background:var(--text);color:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-size:var(--fs-sm);font-weight:500;animation:toastIn .25s;display:flex;align-items:center;gap:8px}
+.toast::before{content:"";width:3px;height:20px;border-radius:2px;background:var(--success);flex-shrink:0}
+.toast.warning::before{background:var(--warning)}
+.toast.error::before{background:var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.app-footer{padding:var(--sp-4) var(--sp-6);border-top:1px solid var(--border);background:var(--surface);display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;color:var(--muted);font-size:var(--fs-xs)}
+@media(max-width:1100px){:root{--sidebar-w:clamp(200px,18vw,240px)}}
+@media(max-width:800px){:root{--sidebar-w:280px}.sidebar{transform:translateX(-100%);width:280px;min-width:280px}body.menu-open .sidebar{transform:translateX(0)}body.menu-open::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;backdrop-filter:blur(2px)}.main-wrapper{margin-left:0;width:100%}.mobile-menu-btn{display:inline-flex}.topbar{padding:0 var(--sp-3);height:56px}.page-heading h1{font-size:var(--fs-md)}.page-heading p{display:none}.top-user{display:none}.main-content{padding:var(--sp-4) var(--sp-3)}.page-actions{flex-direction:column;align-items:stretch}.app-footer{flex-direction:column}.panel-header{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.login-box{padding:var(--sp-6) var(--sp-5)}.stat-grid{grid-template-columns:1fr}.toast-container{right:var(--sp-3);bottom:var(--sp-3);width:calc(100% - 2*var(--sp-3))}}
+@media print{.sidebar,.topbar,.app-footer,.page-actions,.toolbar,button,.pagination,.mobile-menu-btn{display:none!important}.main-wrapper{width:100%!important;margin:0!important}.main-content{padding:0!important}.page-section{display:none!important}.page-section.active{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<section id="login-screen" class="login-screen">
+<div class="login-box">
+<div class="login-logo"><div class="logo-mark">SA</div><div><h1>SUPER ADMIN</h1><span>Commercial</span></div></div>
+<div class="mode-badge">Accès super administrateur</div>
+<div class="login-title"><h2>Connexion</h2><p>Réservé aux super administrateurs BALEDI</p></div>
+<form id="login-form">
+<div class="form-group"><label for="login-email">Email</label><input type="email" id="login-email" placeholder="admin@baledi.com" autocomplete="username" required></div>
+<div class="form-group"><label for="login-password">Mot de passe</label><div class="password-box"><input type="password" id="login-password" placeholder="Mot de passe" autocomplete="current-password" required><button type="button" id="toggle-password" class="password-toggle">Afficher</button></div></div>
+<button type="submit" class="btn btn-primary btn-full">Se connecter</button>
+<p id="login-error" class="login-error"></p>
+</form>
+<div class="login-footer"><span>BALEDI CORE</span><small>Administration globale • Accès restreint</small></div>
+</div>
+</section>
+
+<section id="denied-screen" class="login-screen hidden">
+<div class="login-box">
+<div class="login-logo"><div class="logo-mark" style="background:linear-gradient(135deg,#f04438,#7c3aed)">!</div><div><h1>ACCÈS REFUSÉ</h1><span>Super Admin Commercial</span></div></div>
+<div class="login-title"><h2>Accès non autorisé</h2><p>Votre compte n'a pas les privilèges requis.</p></div>
+<p style="color:var(--muted);font-size:var(--fs-sm);margin:15px 0;text-align:center;">Contactez l'équipe BALEDI pour obtenir l'accès super administrateur.</p>
+<button id="denied-logout" class="btn btn-secondary btn-full">Se déconnecter</button>
+</div>
+</section>
+
+<div id="app-screen" class="app-screen hidden">
+<aside id="sidebar" class="sidebar">
+<div class="sidebar-brand"><div class="logo-mark">SA</div><div class="brand-text"><strong>SUPER ADMIN</strong><span>Commercial</span></div></div>
+<div class="sidebar-user"><div class="user-avatar">SA</div><div><strong id="sidebar-user-email">admin@baledi.com</strong><span>Super administrateur</span></div></div>
+<nav class="sidebar-nav">
+<div class="nav-title">Vue globale</div>
+<button class="nav-item active" data-section="dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></button>
+<div class="nav-title">Gestion</div>
+<button class="nav-item" data-section="companies"><span class="nav-icon">▤</span><span>Entreprises</span><span id="companies-count" class="nav-badge">0</span></button>
+<button class="nav-item" data-section="users"><span class="nav-icon">♙</span><span>Utilisateurs</span></button>
+<div class="nav-title">Surveillance</div>
+<button class="nav-item" data-section="journal"><span class="nav-icon">◷</span><span>Journal global</span></button>
+<div class="nav-title">Administration</div>
+<button class="nav-item" data-section="superadmins"><span class="nav-icon">♛</span><span>Super Admins</span></button>
+<button class="nav-item" data-section="settings"><span class="nav-icon">⚙</span><span>Paramètres</span></button>
+</nav>
+<div class="sidebar-bottom"><button id="sidebar-logout" class="logout-btn">⇥ Déconnexion</button></div>
+</aside>
+
+<div class="main-wrapper">
+<header class="topbar">
+<button id="mobile-menu" class="mobile-menu-btn" type="button">☰</button>
+<div class="page-heading"><h1 id="page-title">Dashboard</h1><p id="page-subtitle">Vue globale de la plateforme</p></div>
+<div class="topbar-actions">
+<button id="refresh-btn" class="icon-btn" type="button" title="Rafraîchir">↻</button>
+<div class="top-user"><div class="top-avatar">SA</div><div><strong id="top-user-name">Super Admin</strong><small>Administrateur</small></div></div>
+</div>
+</header>
+
+<main class="main-content">
+<section id="page-dashboard" class="page-section active" data-page="dashboard">
+<div class="page-actions"><div><h2>Dashboard global</h2><p>Vue d'ensemble de la plateforme BALEDI GESTION COMMERCIALE.</p></div><button id="dashboard-refresh" class="btn btn-primary">Actualiser</button></div>
+<div class="stat-grid">
+<div class="stat-card primary"><div class="stat-label">Entreprises</div><div id="stat-companies" class="stat-value">0</div><div class="stat-note">Total enregistrées</div></div>
+<div class="stat-card success"><div class="stat-label">Actives</div><div id="stat-active" class="stat-value">0</div><div class="stat-note">Opérationnelles</div></div>
+<div class="stat-card warning"><div class="stat-label">Suspendues</div><div id="stat-suspended" class="stat-value">0</div><div class="stat-note">Accès bloqué</div></div>
+<div class="stat-card primary"><div class="stat-label">Utilisateurs</div><div id="stat-users" class="stat-value">0</div><div class="stat-note">Comptes uniques</div></div>
+<div class="stat-card primary"><div class="stat-label">Produits</div><div id="stat-products" class="stat-value">0</div><div class="stat-note">Toutes entreprises</div></div>
+<div class="stat-card primary"><div class="stat-label">Ventes</div><div id="stat-sales" class="stat-value">0</div><div class="stat-note">Transactions totales</div></div>
+<div class="stat-card success"><div class="stat-label">CA global</div><div id="stat-revenue" class="stat-value">0</div><div class="stat-note">Cumul multi-devises</div></div>
+<div class="stat-card primary"><div class="stat-label">Super Admins</div><div id="stat-superadmins" class="stat-value">0</div><div class="stat-note">Administrateurs</div></div>
+</div>
+<div class="dashboard-grid">
+<div class="panel"><div class="panel-header"><div><h3>Top entreprises par CA</h3><p>Classement par chiffre d'affaires</p></div></div><div id="top-companies" class="item-list"><div class="empty-state">Chargement...</div></div></div>
+<div class="panel"><div class="panel-header"><div><h3>Activité récente</h3><p>Dernières opérations sur la plateforme</p></div></div><div id="recent-activity" class="item-list"><div class="empty-state">Chargement...</div></div></div>
+</div>
+</section>
+
+<section id="page-companies" class="page-section" data-page="companies">
+<div class="page-actions"><div><h2>Entreprises</h2><p>Gestion de toutes les entreprises de la plateforme.</p></div><button id="new-company" class="btn btn-primary">+ Nouvelle entreprise</button></div>
+<div class="toolbar"><input type="search" id="company-search" placeholder="Rechercher une entreprise..."><select id="company-status-filter"><option value="">Tous statuts</option><option value="active">Actives</option><option value="suspended">Suspendues</option><option value="deleted">Supprimées</option></select></div>
+<div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Nom</th><th>Propriétaire</th><th>Créée le</th><th>Utilisateurs</th><th>Produits</th><th>Ventes</th><th>CA</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="companies-table-body"></tbody></table></div><div id="companies-pagination"></div></div>
+</section>
+
+<section id="page-users" class="page-section" data-page="users">
+<div class="page-actions"><div><h2>Utilisateurs globaux</h2><p>Tous les comptes Firebase de la plateforme.</p></div></div>
+<div class="toolbar"><input type="search" id="user-search" placeholder="Rechercher un utilisateur..."></div>
+<div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Nom / Email</th><th>UID</th><th>Entreprises</th><th>Rôles</th><th>Actions</th></tr></thead><tbody id="users-table-body"></tbody></table></div><div id="users-pagination"></div></div>
+</section>
+
+<section id="page-journal" class="page-section" data-page="journal">
+<div class="page-actions"><div><h2>Journal global d'activité</h2><p>Agrégation de toutes les opérations de toutes les entreprises.</p></div><button id="journal-refresh" class="btn btn-secondary">Actualiser</button></div>
+<div class="toolbar"><select id="journal-company-filter"><option value="">Toutes entreprises</option></select><input type="search" id="journal-search" placeholder="Rechercher..."></div>
+<div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Entreprise</th><th>Utilisateur</th><th>Action</th><th>Module</th><th>Détails</th></tr></thead><tbody id="journal-table-body"></tbody></table></div><div id="journal-pagination"></div></div>
+</section>
+
+<section id="page-superadmins" class="page-section" data-page="superadmins">
+<div class="page-actions"><div><h2>Super Administrateurs</h2><p>Comptes ayant accès à cette application.</p></div><button id="new-superadmin" class="btn btn-primary">+ Ajouter un super admin</button></div>
+<div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Email</th><th>UID</th><th>Ajouté le</th><th>Actions</th></tr></thead><tbody id="superadmins-table-body"></tbody></table></div></div>
+</section>
+
+<section id="page-settings" class="page-section" data-page="settings">
+<div class="page-actions"><div><h2>Paramètres</h2><p>Configuration de l'application Super Admin.</p></div></div>
+<div class="dashboard-grid">
+<div class="panel"><div class="panel-header"><div><h3>Firebase Commercial</h3><p>Environnement connecté</p></div></div><div style="padding:var(--sp-3) var(--sp-5)">
+<div class="detail-row"><span>Projet</span><strong id="fb-project">—</strong></div>
+<div class="detail-row"><span>Database URL</span><strong id="fb-url" style="font-size:var(--fs-xs);word-break:break-all;">—</strong></div>
+<div class="detail-row"><span>État</span><strong id="fb-status">—</strong></div>
+<div class="detail-row"><span>Dernière synchro</span><strong id="last-sync">—</strong></div>
+</div></div>
+<div class="panel"><div class="panel-header"><div><h3>Super Admin actuel</h3><p>Votre session</p></div></div><div style="padding:var(--sp-3) var(--sp-5)">
+<div class="detail-row"><span>Email</span><strong id="settings-email">—</strong></div>
+<div class="detail-row"><span>UID</span><strong id="settings-uid" style="font-size:var(--fs-xs);word-break:break-all;">—</strong></div>
+<div class="detail-row"><span>Dernière connexion</span><strong id="settings-last-login">—</strong></div>
+</div><div style="padding:0 var(--sp-5) var(--sp-5)"><button id="sa-logout" class="btn btn-danger btn-full">Se déconnecter</button></div></div>
+</div>
+</section>
+</main>
+<footer class="app-footer"><span>SUPER ADMIN COMMERCIAL</span><span>BALEDI CORE • Firebase Commercial</span><span id="auto-save-status">Prêt</span></footer>
+</div></div>
+
+<div id="app-modal" class="modal-overlay hidden" aria-hidden="true"><div class="modal-box"><div class="modal-header"><h3 id="modal-title">Formulaire</h3><button id="modal-close" class="modal-close" type="button">×</button></div><div id="modal-body" class="modal-body"></div><div id="modal-footer" class="modal-footer"></div></div></div>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+"use strict";
+const FIREBASE_CONFIG={apiKey:"AIzaSyBg-1Skznbn6MRQSrjaqlTcAm9NIJVhBi4",authDomain:"baledi-commercial.firebaseapp.com",databaseURL:"https://baledi-commercial-default-rtdb.firebaseio.com",projectId:"baledi-commercial",storageBucket:"baledi-commercial.firebasestorage.app",messagingSenderId:"706895862869",appId:"1:706895862869:web:5f31ed61875d86206408dc"};
+const FIREBASE_READY=!FIREBASE_CONFIG.apiKey.includes("REPLACE");
+const SA_SESSION_KEY="BALEDI_SUPERADMIN_SESSION_V1",PAGE_SIZE=20;
+let session=null,COMPANIES={},USERS={},SUPERADMINS={},SA_AUDIT={},currentSection="dashboard";
+const _pageState={};
+const $=id=>document.getElementById(id);
+const all=sel=>document.querySelectorAll(sel);
+const setText=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+function formatDate(d){if(!d)return"—";try{return new Date(d).toLocaleDateString("fr-FR");}catch{return"—";}}
+function formatDateTime(d){if(!d)return"—";try{return new Date(d).toLocaleString("fr-FR");}catch{return"—";}}
+function fmtAmount(v){return new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v)||0);}
+function escapeHTML(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
+function uid(p="ID"){return(p+Date.now().toString(36)+Math.random().toString(36).substring(2,9)).toUpperCase();}
+function emailKey(email){return String(email||"").toLowerCase().replace(/\./g,",").replace(/@/g,"_at_");}
+function debounce(fn,ms=250){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
+function toast(msg,type="success"){const c=$("toast-container");if(!c)return;const el=document.createElement("div");el.className="toast "+type;el.textContent=msg;c.appendChild(el);setTimeout(()=>el.remove(),3500);}
+function paginate(list,key){if(!_pageState[key])_pageState[key]={page:0};const st=_pageState[key],total=list.length,totalPages=Math.max(1,Math.ceil(total/PAGE_SIZE));if(st.page>=totalPages)st.page=totalPages-1;const start=st.page*PAGE_SIZE;return{items:list.slice(start,start+PAGE_SIZE),page:st.page,totalPages,total};}
+function renderPager(containerId,key,res,onChange){const c=$(containerId);if(!c)return;if(res.totalPages<=1){c.innerHTML="";return;}c.innerHTML=`<div class="pagination"><button ${res.page===0?"disabled":""} onclick="_pageState['${key}'].page=${res.page-1};${onChange}()">‹ Précédent</button><span>Page ${res.page+1} / ${res.totalPages} — ${res.total} entrées</span><button ${res.page>=res.totalPages-1?"disabled":""} onclick="_pageState['${key}'].page=${res.page+1};${onChange}()">Suivant ›</button></div>`;}
+function initFirebase(){if(!FIREBASE_READY){toast("Firebase non configuré.","error");return false;}try{if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);return true;}catch(e){console.error("FB init:",e);return false;}}
+async function saveSASession(s){localStorage.setItem(SA_SESSION_KEY,JSON.stringify(s));}
+async function loadSASession(){try{const raw=localStorage.getItem(SA_SESSION_KEY);return raw?JSON.parse(raw):null;}catch{return null;}}
+function clearSASession(){localStorage.removeItem(SA_SESSION_KEY);session=null;}
+async function checkSuperAdmin(uid){try{const snap=await firebase.database().ref(`superadmins/${uid}`).once("value");return snap.val()===true;}catch(e){console.error(e);return false;}}
+async function logSAAction(action,details){if(!session||!session.uid)return;const id=uid("SALOG");try{await firebase.database().ref(`superadminAudit/${id}`).set({id,date:new Date().toISOString(),uid:session.uid,email:session.email,action,details});}catch(e){console.error(e);}}
+async function loadData(){
+    setText("auto-save-status","Chargement...");
+    try{
+        const[cSnap,uSnap,saSnap,salSnap]=await Promise.all([
+            firebase.database().ref("companies").once("value"),
+            firebase.database().ref("users").once("value"),
+            firebase.database().ref("superadmins").once("value"),
+            firebase.database().ref("superadminAudit").once("value")
+        ]);
+        COMPANIES=cSnap.val()||{};
+        USERS=uSnap.val()||{};
+        SUPERADMINS=saSnap.val()||{};
+        SA_AUDIT=salSnap.val()||{};
+        setText("auto-save-status","Synchro "+new Date().toLocaleTimeString("fr-FR"));
+        setText("last-sync",new Date().toLocaleString("fr-FR"));
+        setText("fb-status","Connecté");
+        setText("companies-count",Object.keys(COMPANIES).length);
+    }catch(e){console.error("loadData:",e);setText("auto-save-status","Erreur");toast("Impossible de charger les données.","error");}
+}
+function computeCompanyStats(companyId){
+    const c=COMPANIES[companyId]||{},profile=c.profile||{},users=c.users||{},products=c.products||{},sales=c.sales||{};
+    const salesArr=Object.values(sales);
+    const totalRevenue=salesArr.reduce((sum,s)=>sum+Number(s.total||0),0);
+    const totalCost=salesArr.reduce((sum,s)=>sum+Number(s.costTotal||0),0);
+    const activeProducts=Object.values(products).filter(p=>!p.deleted).length;
+    return{name:profile.name||companyId,ownerId:profile.ownerId||"",status:profile.status||"active",createdAt:profile.createdAt||"",userCount:Object.keys(users).length,productCount:activeProducts,saleCount:salesArr.filter(s=>!s.deleted).length,totalRevenue,profit:totalRevenue-totalCost};
+}
+function computeGlobalStats(){
+    const ids=Object.keys(COMPANIES);
+    let active=0,suspended=0,deleted=0,totalProducts=0,totalSales=0,totalRevenue=0;
+    for(const id of ids){
+        const s=computeCompanyStats(id);
+        if(s.status==="active")active++;
+        else if(s.status==="suspended")suspended++;
+        else if(s.status==="deleted")deleted++;
+        totalProducts+=s.productCount;totalSales+=s.saleCount;totalRevenue+=s.totalRevenue;
+    }
+    return{total:ids.length,active,suspended,deleted,totalUsers:Object.keys(USERS).length,totalProducts,totalSales,totalRevenue,totalSuperadmins:Object.keys(SUPERADMINS).filter(k=>SUPERADMINS[k]===true).length};
+}
+const PAGE_NAMES={dashboard:["Dashboard","Vue globale de la plateforme"],companies:["Entreprises","Gestion de toutes les entreprises"],users:["Utilisateurs","Comptes Firebase de la plateforme"],journal:["Journal global","Historique de toutes les opérations"],superadmins:["Super Admins","Gestion des super administrateurs"],settings:["Paramètres","Configuration de l'application"]};
+function navigate(section){if(!PAGE_NAMES[section])section="dashboard";currentSection=section;all(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section===section));all(".page-section").forEach(p=>p.classList.toggle("active",p.dataset.page===section));setText("page-title",PAGE_NAMES[section][0]);setText("page-subtitle",PAGE_NAMES[section][1]);document.body.classList.remove("menu-open");renderCurrentSection();}
+function renderCurrentSection(){switch(currentSection){case"dashboard":renderDashboard();break;case"companies":renderCompanies();break;case"users":renderUsers();break;case"journal":renderJournal();break;case"superadmins":renderSuperAdmins();break;case"settings":renderSettings();break;}}
+function renderDashboard(){
+    const st=computeGlobalStats();
+    setText("stat-companies",st.total);setText("stat-active",st.active);setText("stat-suspended",st.suspended);
+    setText("stat-users",st.totalUsers);setText("stat-products",st.totalProducts);setText("stat-sales",st.totalSales);
+    setText("stat-revenue",fmtAmount(st.totalRevenue)+" (mixte)");setText("stat-superadmins",st.totalSuperadmins);
+    const ranked=Object.keys(COMPANIES).map(id=>({id,...computeCompanyStats(id)})).sort((a,b)=>b.totalRevenue-a.totalRevenue).slice(0,5);
+    const topEl=$("top-companies");
+    if(topEl){topEl.innerHTML=ranked.length?ranked.map(r=>`<div class="item-row"><div><strong>${escapeHTML(r.name)}</strong><span>${r.saleCount} vente(s) · ${r.userCount} user(s)</span></div><div class="item-value">${fmtAmount(r.totalRevenue)}</div></div>`).join(""):'<div class="empty-state">Aucune entreprise.</div>';}
+    const recent=[];
+    for(const cid of Object.keys(COMPANIES)){const c=COMPANIES[cid];if(!c.audit)continue;const cName=(c.profile&&c.profile.name)||cid;for(const aid of Object.keys(c.audit))recent.push({...c.audit[aid],companyName:cName,companyId:cid});}
+    for(const sid of Object.keys(SA_AUDIT))recent.push({...SA_AUDIT[sid],companyName:"[SUPER ADMIN]",companyId:"sa"});
+    recent.sort((a,b)=>new Date(b.date)-new Date(a.date));
+    const recentEl=$("recent-activity");
+    if(recentEl){recentEl.innerHTML=recent.length?recent.slice(0,10).map(r=>`<div class="item-row"><div><strong>${escapeHTML(r.action)}</strong><span>${escapeHTML(r.companyName)} · ${escapeHTML(r.user||"")}</span></div><div style="color:var(--muted);font-size:var(--fs-xs);">${formatDateTime(r.date)}</div></div>`).join(""):'<div class="empty-state">Aucune activité.</div>';}
+}
+function renderCompanies(){
+    const tb=$("companies-table-body");if(!tb)return;
+    const q=($("company-search")?.value||"").toLowerCase().trim();
+    const statusFilter=$("company-status-filter")?.value||"";
+    let list=Object.keys(COMPANIES).map(id=>({id,...computeCompanyStats(id)}));
+    if(q)list=list.filter(c=>c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q));
+    if(statusFilter)list=list.filter(c=>c.status===statusFilter);
+    list.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    const res=paginate(list,"companies");
+    if(!res.items.length){tb.innerHTML='<tr><td colspan="9"><div class="empty-state">Aucune entreprise.</div></td></tr>';renderPager("companies-pagination","companies",res,"renderCompanies");return;}
+    tb.innerHTML=res.items.map(c=>{
+        const owner=USERS[c.ownerId]||{};
+        const ownerLabel=owner.email||owner.displayName||c.ownerId||"—";
+        const statusBadge=`<span class="badge ${c.status}">${c.status==="active"?"Active":c.status==="suspended"?"Suspendue":"Supprimée"}</span>`;
+        const actions=[];
+        actions.push(`<button class="table-btn" onclick="viewCompany('${c.id}')">Détails</button>`);
+        if(c.status==="active")actions.push(`<button class="table-btn danger" onclick="suspendCompany('${c.id}')">Suspendre</button>`);
+        else if(c.status==="suspended")actions.push(`<button class="table-btn success" onclick="activateCompany('${c.id}')">Réactiver</button>`);
+        if(c.status!=="deleted")actions.push(`<button class="table-btn danger" onclick="deleteCompany('${c.id}')">Supprimer</button>`);
+        return`<tr><td><strong>${escapeHTML(c.name)}</strong></td><td>${escapeHTML(ownerLabel)}</td><td>${formatDate(c.createdAt)}</td><td>${c.userCount}</td><td>${c.productCount}</td><td>${c.saleCount}</td><td>${fmtAmount(c.totalRevenue)}</td><td>${statusBadge}</td><td><div class="table-actions">${actions.join("")}</div></td></tr>`;
+    }).join("");
+    renderPager("companies-pagination","companies",res,"renderCompanies");
+    const journalFilter=$("journal-company-filter");
+    if(journalFilter){const cur=journalFilter.value;journalFilter.innerHTML='<option value="">Toutes entreprises</option>'+Object.keys(COMPANIES).map(id=>{const name=(COMPANIES[id].profile&&COMPANIES[id].profile.name)||id;return`<option value="${escapeHTML(id)}">${escapeHTML(name)}</option>`;}).join("");journalFilter.value=cur;}
+}
+function viewCompany(companyId){
+    const stats=computeCompanyStats(companyId),c=COMPANIES[companyId],usersList=c.users||{};
+    const usersRows=Object.keys(usersList).map(uid=>{const u=USERS[uid]||{},role=usersList[uid].role||"member";return`<div class="detail-row"><span>${escapeHTML(u.email||u.displayName||uid)}</span><strong><span class="badge ${role}">${role}</span></strong></div>`;}).join("")||'<div class="empty-state">Aucun membre.</div>';
+    openModal("Détails de l'entreprise",`<div style="padding:var(--sp-3) var(--sp-5);">
+        <div class="detail-row"><span>Nom</span><strong>${escapeHTML(stats.name)}</strong></div>
+        <div class="detail-row"><span>ID</span><strong style="font-size:var(--fs-xs);">${escapeHTML(companyId)}</strong></div>
+        <div class="detail-row"><span>Statut</span><strong><span class="badge ${stats.status}">${stats.status}</span></strong></div>
+        <div class="detail-row"><span>Créée le</span><strong>${formatDateTime(stats.createdAt)}</strong></div>
+        <div class="detail-row"><span>Utilisateurs</span><strong>${stats.userCount}</strong></div>
+        <div class="detail-row"><span>Produits</span><strong>${stats.productCount}</strong></div>
+        <div class="detail-row"><span>Ventes</span><strong>${stats.saleCount}</strong></div>
+        <div class="detail-row"><span>CA total</span><strong>${fmtAmount(stats.totalRevenue)}</strong></div>
+        <div class="detail-row"><span>Profit</span><strong>${fmtAmount(stats.profit)}</strong></div>
+        <div style="margin-top:var(--sp-4);"><h4 style="font-size:var(--fs-md);margin-bottom:var(--sp-2);">Membres (${stats.userCount})</h4>${usersRows}</div>
+    </div>`,[{text:"Fermer",className:"btn btn-secondary",action:closeModal}]);
+}
+async function suspendCompany(companyId){
+    if(!confirm("Suspendre cette entreprise ? Les membres perdront l'accès."))return;
+    try{
+        await firebase.database().ref(`companies/${companyId}/profile`).update({status:"suspended",suspendedAt:new Date().toISOString()});
+        await logSAAction("Suspension entreprise",companyId);
+        if(COMPANIES[companyId] && COMPANIES[companyId].profile) COMPANIES[companyId].profile.status = "suspended";
+        toast("Entreprise suspendue.","success");
+        await loadData();
+        renderDashboard();
+        renderCompanies();
+    }catch(e){console.error(e);toast("Erreur de suspension.","error");}
+}
+async function activateCompany(companyId){
+    try{
+        await firebase.database().ref(`companies/${companyId}/profile`).update({status:"active",suspendedAt:null});
+        await logSAAction("Réactivation entreprise",companyId);
+        if(COMPANIES[companyId] && COMPANIES[companyId].profile) COMPANIES[companyId].profile.status = "active";
+        toast("Entreprise réactivée.","success");
+        await loadData();
+        renderDashboard();
+        renderCompanies();
+    }catch(e){console.error(e);toast("Erreur.","error");}
+}
+async function deleteCompany(companyId){
+    if(!confirm("Supprimer cette entreprise ?\n\n⚠ Les données seront conservées mais l'entreprise sera marquée supprimée."))return;
+    if(!confirm("Confirmer la suppression ?"))return;
+    try{
+        await firebase.database().ref(`companies/${companyId}/profile`).update({status:"deleted",deletedAt:new Date().toISOString()});
+        await logSAAction("Suppression entreprise",companyId);
+        if(COMPANIES[companyId] && COMPANIES[companyId].profile) COMPANIES[companyId].profile.status = "deleted";
+        toast("Entreprise supprimée (soft).","success");
+        await loadData();
+        renderDashboard();
+        renderCompanies();
+    }catch(e){console.error(e);toast("Erreur.","error");}
+}
+async function createCompanyForm(){
+    openModal("Nouvelle entreprise",`<div class="form-grid">
+        <div class="form-group full"><label>Nom de l'entreprise</label><input id="f-company-name" placeholder="Ex : BALEDI Boutique" required></div>
+        <div class="form-group full"><label>Email du propriétaire</label><input type="email" id="f-company-owner" placeholder="proprietaire@exemple.com" required></div>
+        <div class="form-group full" style="color:var(--muted);font-size:var(--fs-xs);">⚠ Le propriétaire doit s'être connecté au moins une fois à BALEDI GESTION COMMERCIALE pour figurer dans l'annuaire.</div>
+    </div>`,[
+        {text:"Annuler",className:"btn btn-secondary",action:closeModal},
+        {text:"Créer",className:"btn btn-primary",action:async()=>{
+            const name=$("f-company-name").value.trim(),email=$("f-company-owner").value.trim().toLowerCase();
+            if(!name||!email){toast("Nom et email requis.","error");return;}
+            try{
+                const snap=await firebase.database().ref(`emailIndex/${emailKey(email)}`).once("value");
+                const ownerUid=snap.val();
+                if(!ownerUid){toast("Propriétaire introuvable. Il doit se connecter une fois.","warning");return;}
+                const companyId=uid("CO");
+                const updates={};
+                updates[`companies/${companyId}/profile`]={name,createdAt:new Date().toISOString(),ownerId:ownerUid,status:"active"};
+                updates[`companies/${companyId}/settings`]={companyName:name,companyPhone:"",companyAddress:"",currency:"USD",taxRate:0,invoicePrefix:"BC-",invoiceNext:1};
+                updates[`companies/${companyId}/users/${ownerUid}`]={role:"owner",joinedAt:new Date().toISOString(),email};
+                updates[`users/${ownerUid}/companies/${companyId}`]={name,role:"owner"};
+                await firebase.database().ref().update(updates);
+                await logSAAction("Création entreprise",`${name} (${email})`);
+                closeModal();toast("Entreprise créée : "+name,"success");
+                await loadData();renderDashboard();renderCompanies();
+            }catch(e){console.error(e);toast("Erreur de création.","error");}
+        }}
+    ]);
+}
+function renderUsers(){
+    const tb=$("users-table-body");if(!tb)return;
+    const q=($("user-search")?.value||"").toLowerCase().trim();
+    const list=Object.keys(USERS).map(uid=>{
+        const u=USERS[uid]||{},companies=u.companies||{};
+        return{uid,email:u.email||"—",name:u.displayName||u.email||uid,companyCount:Object.keys(companies).length,roles:[...new Set(Object.values(companies).map(c=>c.role).filter(Boolean))]};
+    }).filter(u=>!q||u.email.toLowerCase().includes(q)||u.name.toLowerCase().includes(q));
+    const res=paginate(list,"users");
+    if(!res.items.length){tb.innerHTML='<tr><td colspan="5"><div class="empty-state">Aucun utilisateur.</div></td></tr>';renderPager("users-pagination","users",res,"renderUsers");return;}
+    tb.innerHTML=res.items.map(u=>`<tr>
+        <td><strong>${escapeHTML(u.name)}</strong><br><span style="color:var(--muted);font-size:var(--fs-xs);">${escapeHTML(u.email)}</span></td>
+        <td><code style="font-size:var(--fs-xs);">${escapeHTML(u.uid)}</code></td>
+        <td>${u.companyCount}</td>
+        <td>${u.roles.map(r=>`<span class="badge ${r}">${r}</span>`).join(" ")||"—"}</td>
+        <td><button class="table-btn" onclick="viewUser('${u.uid}')">Détails</button></td>
+    </tr>`).join("");
+    renderPager("users-pagination","users",res,"renderUsers");
+}
+function viewUser(userUid){
+    const u=USERS[userUid]||{},companies=u.companies||{};
+    const rows=Object.keys(companies).map(cid=>{const c=COMPANIES[cid],cName=(c&&c.profile&&c.profile.name)||cid,role=companies[cid].role||"member";return`<div class="detail-row"><span>${escapeHTML(cName)}</span><strong><span class="badge ${role}">${role}</span></strong></div>`;}).join("")||'<div class="empty-state">Aucune entreprise.</div>';
+    openModal("Détails utilisateur",`<div style="padding:var(--sp-3) var(--sp-5);">
+        <div class="detail-row"><span>Email</span><strong>${escapeHTML(u.email||"—")}</strong></div>
+        <div class="detail-row"><span>Nom</span><strong>${escapeHTML(u.displayName||u.email||"—")}</strong></div>
+        <div class="detail-row"><span>UID</span><strong style="font-size:var(--fs-xs);word-break:break-all;">${escapeHTML(userUid)}</strong></div>
+        <div style="margin-top:var(--sp-4);"><h4 style="font-size:var(--fs-md);margin-bottom:var(--sp-2);">Entreprises (${Object.keys(companies).length})</h4>${rows}</div>
+    </div>`,[{text:"Fermer",className:"btn btn-secondary",action:closeModal}]);
+}
+function renderJournal(){
+    const tb=$("journal-table-body");if(!tb)return;
+    const companyFilter=$("journal-company-filter")?.value||"";
+    const q=($("journal-search")?.value||"").toLowerCase().trim();
+    const list=[];
+    for(const cid of Object.keys(COMPANIES)){if(companyFilter&&cid!==companyFilter)continue;const c=COMPANIES[cid];if(!c.audit)continue;const cName=(c.profile&&c.profile.name)||cid;for(const aid of Object.keys(c.audit))list.push({...c.audit[aid],companyName:cName,companyId:cid});}
+    for(const sid of Object.keys(SA_AUDIT)){if(companyFilter&&companyFilter!=="sa")continue;list.push({...SA_AUDIT[sid],companyName:"[SUPER ADMIN]",companyId:"sa",module:"Super Admin"});}
+    let filtered=list;
+    if(q)filtered=filtered.filter(a=>JSON.stringify(a).toLowerCase().includes(q));
+    filtered.sort((a,b)=>new Date(b.date)-new Date(a.date));
+    const res=paginate(filtered,"journal");
+    if(!res.items.length){tb.innerHTML='<tr><td colspan="6"><div class="empty-state">Aucune activité.</div></td></tr>';renderPager("journal-pagination","journal",res,"renderJournal");return;}
+    tb.innerHTML=res.items.map(a=>`<tr>
+        <td>${formatDateTime(a.date)}</td>
+        <td><strong>${escapeHTML(a.companyName)}</strong></td>
+        <td>${escapeHTML(a.user||a.email||"—")}</td>
+        <td>${escapeHTML(a.action||"—")}</td>
+        <td>${escapeHTML(a.module||"—")}</td>
+        <td>${escapeHTML(a.details||"—")}</td>
+    </tr>`).join("");
+    renderPager("journal-pagination","journal",res,"renderJournal");
+}
+function renderSuperAdmins(){
+    const tb=$("superadmins-table-body");if(!tb)return;
+    const list=Object.keys(SUPERADMINS).filter(k=>SUPERADMINS[k]===true);
+    if(!list.length){tb.innerHTML='<tr><td colspan="4"><div class="empty-state">Aucun super admin.</div></td></tr>';return;}
+    tb.innerHTML=list.map(uid=>{
+        const u=USERS[uid]||{},email=u.email||u.displayName||uid;
+        const isMe=session&&session.uid===uid;
+        return`<tr>
+            <td><strong>${escapeHTML(email)}</strong></td>
+            <td><code style="font-size:var(--fs-xs);">${escapeHTML(uid)}</code></td>
+            <td>${isMe?'<span class="badge owner">Vous-même</span>':"—"}</td>
+            <td>${isMe?"—":`<button class="table-btn danger" onclick="removeSuperAdmin('${uid}')">Retirer</button>`}</td>
+        </tr>`;
+    }).join("");
+}
+function addSuperAdminForm(){
+    openModal("Ajouter un super admin",`<div class="form-grid">
+        <div class="form-group full"><label>Email de l'utilisateur existant</label><input type="email" id="f-sa-email" placeholder="utilisateur@exemple.com" required></div>
+        <div class="form-group full" style="color:var(--muted);font-size:var(--fs-xs);">⚠ L'utilisateur doit déjà avoir un compte BALEDI (Firebase Auth).</div>
+    </div>`,[
+        {text:"Annuler",className:"btn btn-secondary",action:closeModal},
+        {text:"Ajouter",className:"btn btn-primary",action:async()=>{
+            const email=$("f-sa-email").value.trim().toLowerCase();
+            if(!email){toast("Email requis.","error");return;}
+            try{
+                const snap=await firebase.database().ref(`emailIndex/${emailKey(email)}`).once("value");
+                const targetUid=snap.val();
+                if(!targetUid){toast("Utilisateur introuvable.","warning");return;}
+                if(SUPERADMINS[targetUid]===true){toast("Déjà super admin.","warning");return;}
+                await firebase.database().ref(`superadmins/${targetUid}`).set(true);
+                await logSAAction("Ajout super admin",email);
+                closeModal();toast("Super admin ajouté.","success");
+                await loadData();renderSuperAdmins();renderDashboard();
+            }catch(e){console.error(e);toast("Erreur.","error");}
+        }}
+    ]);
+}
+async function removeSuperAdmin(uid){
+    if(uid===session.uid){toast("Impossible de se retirer soi-même.","error");return;}
+    if(!confirm("Retirer ce super admin ?"))return;
+    try{await firebase.database().ref(`superadmins/${uid}`).remove();await logSAAction("Retrait super admin",uid);toast("Super admin retiré.","success");await loadData();renderSuperAdmins();renderDashboard();}
+    catch(e){console.error(e);toast("Erreur.","error");}
+}
+function renderSettings(){
+    setText("fb-project",FIREBASE_CONFIG.projectId);
+    setText("fb-url",FIREBASE_CONFIG.databaseURL);
+    setText("fb-status",firebase.apps.length?"Connecté":"Non connecté");
+    setText("settings-email",session?.email||"—");
+    setText("settings-uid",session?.uid||"—");
+    setText("settings-last-login",session?.loginAt?formatDateTime(session.loginAt):"—");
+}
+function openModal(title,body,buttons=[]){
+    const m=$("app-modal");if(!m)return;
+    setText("modal-title",title);$("modal-body").innerHTML=body;
+    const f=$("modal-footer");f.innerHTML="";
+    buttons.forEach(b=>{const el=document.createElement("button");el.type="button";el.className=b.className||"btn btn-secondary";el.textContent=b.text;el.addEventListener("click",b.action);f.appendChild(el);});
+    m.classList.remove("hidden");m.setAttribute("aria-hidden","false");
+}
+function closeModal(){$("app-modal").classList.add("hidden");$("app-modal").setAttribute("aria-hidden","true");}
+function initLogin(){
+    $("login-form").addEventListener("submit",async e=>{
+        e.preventDefault();
+        const email=$("login-email").value.trim(),password=$("login-password").value,err=$("login-error");if(err)err.textContent="";
+        if(!email||!password){if(err)err.textContent="Remplissez tous les champs.";return;}
+        try{
+            const cred=await firebase.auth().signInWithEmailAndPassword(email,password);
+            const isSA=await checkSuperAdmin(cred.user.uid);
+            if(!isSA){$("login-screen").classList.add("hidden");$("denied-screen").classList.remove("hidden");return;}
+            session={uid:cred.user.uid,email:cred.user.email||email,loginAt:new Date().toISOString()};
+            await saveSASession(session);
+            $("login-screen").classList.add("hidden");$("denied-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
+            await logSAAction("Connexion","Super Admin");
+            await loadData();renderEverything();
+            toast("Bienvenue "+email,"success");
+        }catch(e){console.error(e);if(err)err.textContent=firebaseErrorMessage(e.code);}
+    });
+    $("toggle-password").addEventListener("click",()=>{const i=$("login-password");if(i.type==="password"){i.type="text";$("toggle-password").textContent="Masquer";}else{i.type="password";$("toggle-password").textContent="Afficher";}});
+    $("denied-logout").addEventListener("click",async()=>{try{await firebase.auth().signOut();}catch(e){}$("denied-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");});
+}
+function firebaseErrorMessage(c){const m={"auth/invalid-email":"Email invalide.","auth/user-disabled":"Compte désactivé.","auth/user-not-found":"Aucun compte trouvé.","auth/wrong-password":"Mot de passe incorrect.","auth/too-many-requests":"Trop de tentatives.","auth/network-request-failed":"Erreur réseau.","auth/invalid-login-credentials":"Identifiants invalides."};return m[c]||"Identifiants invalides.";}
+async function logout(){
+    if(!confirm("Se déconnecter de SUPER ADMIN ?"))return;
+    await logSAAction("Déconnexion","Super Admin");
+    try{await firebase.auth().signOut();}catch(e){}
+    clearSASession();
+    $("app-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");
+    toast("Déconnecté.","success");
+}
+function initEvents(){
+    $("mobile-menu")?.addEventListener("click",()=>document.body.classList.toggle("menu-open"));
+    $("sidebar-logout")?.addEventListener("click",logout);
+    $("sa-logout")?.addEventListener("click",logout);
+    $("refresh-btn")?.addEventListener("click",async()=>{await loadData();renderCurrentSection();toast("Actualisé.","success");});
+    $("dashboard-refresh")?.addEventListener("click",async()=>{await loadData();renderDashboard();toast("Actualisé.","success");});
+    $("journal-refresh")?.addEventListener("click",async()=>{await loadData();renderJournal();toast("Actualisé.","success");});
+    $("new-company")?.addEventListener("click",createCompanyForm);
+    $("new-superadmin")?.addEventListener("click",addSuperAdminForm);
+    $("company-search")?.addEventListener("input",debounce(()=>{_pageState["companies"]={page:0};renderCompanies();},200));
+    $("company-status-filter")?.addEventListener("change",()=>{_pageState["companies"]={page:0};renderCompanies();});
+    $("user-search")?.addEventListener("input",debounce(()=>{_pageState["users"]={page:0};renderUsers();},200));
+    $("journal-company-filter")?.addEventListener("change",()=>{_pageState["journal"]={page:0};renderJournal();});
+    $("journal-search")?.addEventListener("input",debounce(()=>{_pageState["journal"]={page:0};renderJournal();},200));
+    $("modal-close")?.addEventListener("click",closeModal);
+    $("app-modal")?.addEventListener("click",e=>{if(e.target.id==="app-modal")closeModal();});
+    all(".nav-item").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.section)));
+    document.addEventListener("click",e=>{if(document.body.classList.contains("menu-open")){if(!e.target.closest("#sidebar")&&!e.target.closest("#mobile-menu"))document.body.classList.remove("menu-open");}});
+}
+async function init(){
+    if(!initFirebase())toast("Firebase non configuré.","error");
+    initLogin();initEvents();
+    const saved=await loadSASession();
+    if(saved&&saved.uid&&firebase.apps.length){
+        try{
+            const user=firebase.auth().currentUser;
+            if(user&&user.uid===saved.uid){
+                const isSA=await checkSuperAdmin(user.uid);
+                if(isSA){
+                    session={uid:user.uid,email:user.email||saved.email,loginAt:saved.loginAt};
+                    $("login-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
+                    await loadData();renderEverything();return;
+                }
+            }
+        }catch(e){console.error("restore:",e);}
+    }
+    firebase.auth().onAuthStateChanged(async user=>{
+        if(!user){$("app-screen").classList.add("hidden");$("denied-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");clearSASession();}
+    });
+}
+function renderEverything(){renderDashboard();renderCompanies();renderUsers();renderJournal();renderSuperAdmins();renderSettings();}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>

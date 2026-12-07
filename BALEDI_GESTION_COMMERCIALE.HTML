@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>BALEDI GESTION COMMERCIALE</title>
+<link rel="manifest" href="manifest.json">
+<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fafafa;--surface:#fff;--surface-2:#f9fafb;--surface-3:#f2f4f7;--border:#eaecf0;--border-strong:#d0d5dd;--text:#101828;--text-2:#344054;--muted:#667085;--placeholder:#98a2b3;--accent:#4f46e5;--accent-hover:#4338ca;--accent-light:#eef2ff;--success:#12b76a;--success-bg:#ecfdf3;--warning:#f79009;--warning-bg:#fffaeb;--danger:#f04438;--danger-bg:#fef3f2;--sidebar:#0a0a0a;--sidebar-hover:#1a1a1a;--sidebar-active:#262626;--sidebar-text:#8f8f8f;--sidebar-text-hover:#d4d4d4;--sidebar-text-active:#fff;--shadow-xs:0 1px 2px 0 rgba(16,24,40,.05);--shadow-sm:0 1px 3px 0 rgba(16,24,40,.1);--shadow:0 4px 6px -1px rgba(16,24,40,.08);--shadow-md:0 10px 15px -3px rgba(16,24,40,.1);--shadow-lg:0 20px 25px -5px rgba(16,24,40,.12);--shadow-xl:0 25px 50px -12px rgba(16,24,40,.25);--r-sm:5px;--r:7px;--r-md:9px;--r-lg:12px;--r-xl:16px;--font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--fs-xs:clamp(10px,.32vw + 7px,12px);--fs-sm:clamp(11px,.38vw + 8px,13px);--fs-base:clamp(12px,.45vw + 9px,14px);--fs-md:clamp(13px,.5vw + 10px,15px);--fs-lg:clamp(15px,.6vw + 11px,18px);--fs-xl:clamp(18px,.85vw + 13px,24px);--fs-2xl:clamp(22px,1.1vw + 16px,32px);--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;--sidebar-w:clamp(220px,16vw,300px);--content-max:clamp(1200px,94vw,1600px);--topbar-h:clamp(56px,6vh,72px);--btn-h:clamp(34px,3.4vh,42px);--touch:clamp(32px,3.2vw,44px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-sans);font-size:var(--fs-base);line-height:1.5;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.011em;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{letter-spacing:-.022em;font-weight:600;color:var(--text);line-height:1.25}
+h1{font-size:var(--fs-xl)}h2{font-size:var(--fs-xl)}h3{font-size:var(--fs-md)}h4{font-size:var(--fs-base)}
+p{color:var(--text-2)}small{font-size:var(--fs-xs);color:var(--muted)}
+code{font-family:var(--font-mono);font-size:.92em}
+.stat-value,[data-numeric]{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;font-size:var(--fs-base)}
+button{cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0 var(--sp-3);height:var(--btn-h);color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums}
+input::placeholder,textarea::placeholder{color:var(--placeholder)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right var(--sp-3) center;background-size:12px;padding-right:var(--sp-8)}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--btn-h);padding:0 var(--sp-4);border-radius:var(--r);font-size:var(--fs-sm);font-weight:500;transition:all .15s;white-space:nowrap;border:1px solid transparent;letter-spacing:-.005em}
+.btn:active{transform:translateY(.5px)}
+.btn-primary{background:var(--text);color:#fff;border-color:var(--text)}
+.btn-primary:hover{background:#1d2939;border-color:#1d2939}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.btn-danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn-danger:hover{background:#d92d20;border-color:#d92d20}
+.btn-whatsapp{background:#25D366;color:#fff;border-color:#25D366}
+.btn-whatsapp:hover{background:#1da851;border-color:#1da851}
+.btn-full{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.login-screen{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:var(--sp-4);background:#0a0a0a;position:relative;overflow:hidden}
+.login-screen::before{content:"";position:absolute;top:-30%;left:-10%;width:60%;height:90%;background:radial-gradient(circle,rgba(79,70,229,.15) 0%,transparent 60%);pointer-events:none}
+.login-screen::after{content:"";position:absolute;bottom:-20%;right:-10%;width:50%;height:80%;background:radial-gradient(circle,rgba(18,183,106,.08) 0%,transparent 60%);pointer-events:none}
+.login-box{position:relative;z-index:1;width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-xl);padding:var(--sp-10);box-shadow:var(--shadow-xl)}
+.login-logo{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-8)}
+.logo-mark{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-md);background:var(--text);color:#fff;font-size:var(--fs-lg);font-weight:700;letter-spacing:-.02em;flex-shrink:0}
+.login-logo h1{font-size:var(--fs-lg);letter-spacing:-.02em;font-weight:600;line-height:1.1}
+.login-logo span{display:block;color:var(--muted);font-size:var(--fs-xs);letter-spacing:.06em;margin-top:4px;font-weight:500;text-transform:uppercase}
+.login-title{margin-bottom:var(--sp-6)}
+.login-title h2{font-size:var(--fs-2xl);margin-bottom:6px;font-weight:600}
+.login-title p{color:var(--muted);font-size:var(--fs-base)}
+.form-group{margin-bottom:var(--sp-4)}
+.form-group label{display:block;margin-bottom:6px;font-size:var(--fs-sm);font-weight:500;color:var(--text-2)}
+.password-box{position:relative}
+.password-box input{padding-right:80px}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;color:var(--muted);font-size:var(--fs-xs);font-weight:500;padding:4px 8px;border-radius:var(--r-sm)}
+.password-toggle:hover{color:var(--text);background:var(--surface-2)}
+.login-error{min-height:20px;margin-top:var(--sp-2);color:var(--danger);font-size:var(--fs-sm);text-align:center;font-weight:500}
+.login-divider{display:flex;align-items:center;gap:10px;margin:var(--sp-3) 0;color:var(--muted);font-size:var(--fs-xs)}
+.login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.login-footer{margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:1px solid var(--border);text-align:center}
+.login-footer span{display:block;color:var(--text);font-weight:600;font-size:var(--fs-xs);letter-spacing:.04em;text-transform:uppercase}
+.login-footer small{display:block;margin-top:6px;color:var(--muted);font-size:var(--fs-xs)}
+.mode-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:var(--fs-xs);font-weight:500;margin-bottom:var(--sp-4);background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.mode-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--success)}
+.company-list{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-4) 0;max-height:340px;overflow-y:auto}
+.company-item{padding:var(--sp-3) var(--sp-4);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);text-align:left;display:flex;flex-direction:column;gap:3px;transition:all .15s}
+.company-item:hover{border-color:var(--text);background:var(--surface-2);transform:translateY(-1px)}
+.company-item strong{font-size:var(--fs-base);font-weight:600;color:var(--text)}
+.company-item span{color:var(--muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+.app-screen{min-height:100vh;display:flex}
+.sidebar{width:var(--sidebar-w);min-width:var(--sidebar-w);background:var(--sidebar);color:var(--sidebar-text);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100;overflow-y:auto;transition:transform .25s;border-right:1px solid #1a1a1a}
+.sidebar::-webkit-scrollbar{width:0}
+.sidebar-brand{padding:var(--sp-5) var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);border-bottom:1px solid #1a1a1a}
+.sidebar-brand .logo-mark{width:32px;height:32px;font-size:var(--fs-base);border-radius:var(--r-sm);background:#fff;color:#0a0a0a}
+.brand-text strong{display:block;color:#fff;font-size:var(--fs-sm);font-weight:600;letter-spacing:.02em;line-height:1.2}
+.brand-text span{display:block;margin-top:3px;font-size:var(--fs-xs);letter-spacing:.06em;color:#737373;font-weight:500;text-transform:uppercase}
+.sidebar-user{margin:var(--sp-3);padding:var(--sp-2) var(--sp-3);display:flex;align-items:center;gap:var(--sp-2);background:#161616;border-radius:var(--r);border:1px solid #262626}
+.user-avatar,.top-avatar{display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;background:#262626;color:#d4d4d4;font-weight:600;font-size:var(--fs-xs)}
+.user-avatar{width:32px;height:32px}
+.sidebar-user strong{display:block;color:#e5e5e5;font-size:var(--fs-xs);font-weight:500;line-height:1.3;word-break:break-word}
+.sidebar-user span{display:block;color:#737373;font-size:var(--fs-xs);margin-top:1px}
+.sidebar-nav{flex:1;overflow-y:auto;padding:var(--sp-3) var(--sp-2) var(--sp-4)}
+.nav-title{padding:var(--sp-3) var(--sp-3) var(--sp-1);color:#525252;font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.nav-item{width:100%;border:0;background:transparent;color:var(--sidebar-text);display:flex;align-items:center;gap:var(--sp-2);padding:8px var(--sp-3);margin-bottom:1px;border-radius:var(--r-sm);text-align:left;font-size:var(--fs-sm);transition:all .15s;min-height:var(--touch);font-weight:500}
+.nav-item:hover{background:var(--sidebar-hover);color:var(--sidebar-text-hover)}
+.nav-item.active{background:var(--sidebar-active);color:var(--sidebar-text-active)}
+.nav-icon{width:18px;text-align:center;font-size:14px;flex-shrink:0;opacity:.85}
+.nav-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--danger);color:#fff;font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.sidebar-bottom{padding:var(--sp-3);border-top:1px solid #1a1a1a}
+.logout-btn{width:100%;padding:0 var(--sp-3);height:var(--btn-h);border:1px solid #262626;border-radius:var(--r);background:#161616;color:#a3a3a3;font-weight:500;font-size:var(--fs-sm);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.logout-btn:hover{background:rgba(240,68,56,.1);border-color:rgba(240,68,56,.3);color:#fca5a5}
+.main-wrapper{margin-left:var(--sidebar-w);width:calc(100% - var(--sidebar-w));min-height:100vh;display:flex;flex-direction:column}
+.topbar{min-height:var(--topbar-h);padding:0 var(--sp-6);background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);position:sticky;top:0;z-index:50}
+.page-heading h1{font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em}
+.page-heading p{color:var(--muted);font-size:var(--fs-xs);margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:var(--sp-2)}
+.global-search{position:relative;width:clamp(180px,20vw,340px)}
+.global-search input{height:36px;padding-left:36px;background:var(--surface-2);border-color:transparent}
+.global-search input:focus{background:var(--surface);border-color:var(--accent)}
+.global-search span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:var(--fs-sm);pointer-events:none}
+.icon-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text-2);font-weight:500;font-size:var(--fs-md);display:inline-flex;align-items:center;justify-content:center;transition:all .15s;position:relative}
+.icon-btn:hover{background:var(--surface-2);border-color:var(--border-strong);color:var(--text)}
+.notification-btn span{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;display:flex;justify-content:center;align-items:center;border-radius:8px;background:var(--danger);color:#fff;font-size:9px;font-weight:600;font-variant-numeric:tabular-nums;border:2px solid var(--surface)}
+.top-user{display:flex;align-items:center;gap:var(--sp-2);padding-left:var(--sp-3);margin-left:var(--sp-1);border-left:1px solid var(--border)}
+.top-avatar{width:32px;height:32px;background:var(--text);color:#fff}
+.top-user strong{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--text)}
+.top-user small{display:block;color:var(--muted);font-size:var(--fs-xs);margin-top:1px}
+.mobile-menu-btn{display:none;width:36px;height:36px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);font-size:var(--fs-md);color:var(--text);align-items:center;justify-content:center}
+.main-content{flex:1;padding:var(--sp-6);max-width:var(--content-max);width:100%;margin:0 auto}
+.page-section{display:none;animation:fadeIn .2s ease}
+.page-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page-actions{margin-bottom:var(--sp-5);display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-4);flex-wrap:wrap}
+.page-actions h2{font-size:var(--fs-xl);font-weight:600;margin-bottom:4px}
+.page-actions p{color:var(--muted);font-size:var(--fs-sm)}
+.action-group{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(180px,18vw,260px),1fr));gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-5);transition:border-color .15s,box-shadow .15s}
+.stat-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-xs)}
+.stat-card.warning{border-left:3px solid var(--warning)}
+.stat-card.danger{border-left:3px solid var(--danger)}
+.stat-card.success{border-left:3px solid var(--success)}
+.stat-label{color:var(--muted);font-size:var(--fs-xs);font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.stat-value{margin-top:var(--sp-2);font-size:var(--fs-2xl);font-weight:600;letter-spacing:-.03em;color:var(--text);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat-note{margin-top:var(--sp-1);color:var(--muted);font-size:var(--fs-xs)}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(300px,36vw,600px),1fr));gap:var(--sp-4);margin-bottom:var(--sp-4)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.panel-header{padding:var(--sp-4) var(--sp-5);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.panel-header h3{font-size:var(--fs-md);font-weight:600}
+.panel-header p{color:var(--muted);font-size:var(--fs-xs);margin-top:2px}
+.panel-header select{width:auto;height:32px;min-width:110px;padding:0 28px 0 var(--sp-3);font-size:var(--fs-xs);background-position:right 8px center}
+.chart-container{height:clamp(220px,32vh,380px);padding:var(--sp-4);position:relative}
+.chart-container canvas{width:100%!important;height:100%!important}
+.alert-list,.ranking-list,.recent-list{padding:var(--sp-1)}
+.alert-item,.ranking-item,.recent-item{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.alert-item:last-child,.ranking-item:last-child,.recent-item:last-child{border-bottom:0}
+.alert-item strong,.ranking-item strong,.recent-item strong{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--text)}
+.alert-item span,.ranking-item span,.recent-item span{display:block;color:var(--muted);font-size:var(--fs-xs);margin-top:2px}
+.empty-state{padding:var(--sp-10) var(--sp-4);text-align:center;color:var(--muted);font-size:var(--fs-sm)}
+.toolbar{margin-bottom:var(--sp-4);display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.toolbar input{max-width:clamp(200px,26vw,360px);height:36px}
+.toolbar select{width:auto;min-width:140px;height:36px}
+.table-panel{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.table-wrapper{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:clamp(700px,80vw,1200px)}
+th{padding:var(--sp-3) var(--sp-4);background:var(--surface-2);color:var(--muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;font-weight:500;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border);text-align:left;font-size:var(--fs-sm);vertical-align:middle;color:var(--text-2)}
+td strong{color:var(--text);font-weight:500}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+.table-actions{display:flex;gap:4px;flex-wrap:wrap}
+.table-btn{padding:6px 10px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-2);font-size:var(--fs-xs);font-weight:500;white-space:nowrap;height:28px;display:inline-flex;align-items:center}
+.table-btn:hover{background:var(--surface-2);border-color:var(--border-strong);color:var(--text)}
+.table-btn.danger{color:var(--danger)}
+.table-btn.danger:hover{background:var(--danger-bg);border-color:var(--danger)}
+.pagination{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);padding:var(--sp-4);flex-wrap:wrap;border-top:1px solid var(--border)}
+.pagination button{height:32px;padding:0 var(--sp-3);border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-2);font-weight:500;font-size:var(--fs-xs)}
+.pagination button:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.pagination span{color:var(--muted);font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.pos-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(clamp(300px,25vw,440px),.75fr);gap:var(--sp-4)}
+.small-search{max-width:clamp(160px,20vw,240px);height:32px}
+.pos-product-grid{padding:var(--sp-3);display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(140px,13vw,200px),1fr));gap:var(--sp-2)}
+.pos-product{padding:var(--sp-4);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);text-align:left}
+.pos-product:hover{border-color:var(--text);transform:translateY(-1px)}
+.pos-product strong{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--text);margin-bottom:4px}
+.pos-product span{display:block;color:var(--muted);font-size:var(--fs-xs);margin-top:2px}
+.pos-product .product-price{margin-top:var(--sp-3);color:var(--text);font-weight:600;font-size:var(--fs-md);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cart-items{min-height:150px;max-height:clamp(200px,30vh,380px);overflow-y:auto;padding:var(--sp-1) var(--sp-3)}
+.cart-item{padding:var(--sp-2) 0;border-bottom:1px solid var(--border)}
+.cart-item-header{display:flex;justify-content:space-between;gap:var(--sp-2);align-items:flex-start}
+.cart-item strong{font-size:var(--fs-sm);font-weight:500;color:var(--text)}
+.cart-item small{color:var(--muted);font-size:var(--fs-xs);display:block;margin-top:2px}
+.cart-item-controls{margin-top:var(--sp-2);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.qty-controls{display:flex;align-items:center;gap:4px}
+.qty-controls button{width:26px;height:26px;border:1px solid var(--border);background:var(--surface);border-radius:var(--r-sm);font-size:var(--fs-md);font-weight:500;color:var(--text-2);display:flex;align-items:center;justify-content:center}
+.qty-controls span{min-width:26px;text-align:center;font-size:var(--fs-sm);font-weight:500;font-variant-numeric:tabular-nums}
+.remove-cart{background:transparent;color:var(--muted);font-size:var(--fs-xs);font-weight:500;padding:4px 8px;border-radius:var(--r-sm)}
+.remove-cart:hover{color:var(--danger);background:var(--danger-bg)}
+.cart-form{padding:0 var(--sp-4)}
+.cart-form .form-group{margin-bottom:var(--sp-3)}
+.cart-totals{padding:var(--sp-3) var(--sp-4);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:var(--sp-2)}
+.cart-totals>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:var(--fs-sm);color:var(--muted)}
+.cart-totals>div strong{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+.cart-totals>div:last-child{margin-bottom:0}
+.total-row{padding-top:var(--sp-2);margin-top:var(--sp-2);border-top:1px solid var(--border);font-size:var(--fs-md)!important;color:var(--text)!important}
+.total-row span{color:var(--text);font-weight:500}
+.total-row strong{color:var(--text)!important;font-size:var(--fs-lg)!important;font-weight:600!important;letter-spacing:-.02em}
+#complete-sale{margin:0 var(--sp-4) var(--sp-4)}
+.form-grid{padding:var(--sp-5);display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(220px,22vw,320px),1fr));gap:var(--sp-3)}
+.form-grid .full{grid-column:1/-1}
+.form-grid .form-group{margin-bottom:0}
+.finance-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(160px,16vw,240px),1fr));gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.summary-card{padding:var(--sp-5);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)}
+.summary-card span{display:block;color:var(--muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.summary-card strong{display:block;margin-top:var(--sp-2);font-size:var(--fs-xl);color:var(--text);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.report-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);min-height:260px;padding:var(--sp-6)}
+.report-header{margin-bottom:var(--sp-5);padding-bottom:var(--sp-4);border-bottom:1px solid var(--border)}
+.report-header h3{font-size:var(--fs-lg);font-weight:600}
+.report-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(140px,14vw,220px),1fr));gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.report-stat{padding:var(--sp-4);background:var(--surface-2);border-radius:var(--r);border:1px solid var(--border)}
+.report-stat span{display:block;color:var(--muted);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.report-stat strong{display:block;margin-top:6px;font-size:var(--fs-lg);color:var(--text);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(280px,30vw,520px),1fr));gap:var(--sp-4)}
+.backup-info{padding:var(--sp-4) var(--sp-5);display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--sp-3)}
+.backup-info div{padding:var(--sp-3);background:var(--surface-2);border-radius:var(--r);border:1px solid var(--border)}
+.backup-info span{display:block;color:var(--muted);font-size:var(--fs-xs);font-weight:500}
+.backup-info strong{display:block;margin-top:4px;font-size:var(--fs-sm);color:var(--text);font-weight:500}
+.settings-actions{padding:0 var(--sp-5) var(--sp-5);display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.danger-panel{border-color:rgba(240,68,56,.25)}
+.danger-panel .panel-header h3{color:var(--danger)}
+.alerts-page{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(240px,26vw,420px),1fr));gap:var(--sp-3)}
+.alert-card{padding:var(--sp-4) var(--sp-5);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)}
+.alert-card.warning{border-left:3px solid var(--warning)}
+.alert-card.danger{border-left:3px solid var(--danger)}
+.alert-card.info{border-left:3px solid var(--accent)}
+.alert-card h3{font-size:var(--fs-sm);font-weight:600;margin-bottom:4px}
+.alert-card p{color:var(--muted);font-size:var(--fs-sm)}
+.trash-content{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(240px,22vw,320px),1fr));gap:var(--sp-3)}
+.trash-item{padding:var(--sp-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)}
+.trash-item strong{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--text)}
+.trash-item span{display:block;color:var(--muted);font-size:var(--fs-xs);margin-top:4px}
+.trash-actions{margin-top:var(--sp-3);display:flex;gap:6px;flex-wrap:wrap}
+.modal-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--sp-4);background:rgba(16,24,40,.5);backdrop-filter:blur(4px);animation:fadeIn .15s}
+.modal-box{width:100%;max-width:clamp(360px,45vw,720px);max-height:92vh;overflow:hidden;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-xl)}
+.modal-header{padding:var(--sp-4) var(--sp-5);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.modal-header h3{font-size:var(--fs-md);font-weight:600}
+.modal-close{width:32px;height:32px;border-radius:var(--r-sm);background:var(--surface-2);color:var(--muted);font-size:var(--fs-lg);display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--surface-3);color:var(--text)}
+.modal-body{overflow-y:auto;flex:1}
+.modal-footer{padding:var(--sp-3) var(--sp-5);display:flex;justify-content:flex-end;gap:var(--sp-2);border-top:1px solid var(--border);flex-wrap:wrap}
+.toast-container{position:fixed;right:var(--sp-5);bottom:var(--sp-5);z-index:2000;width:min(380px,calc(100% - 2*var(--sp-5)));display:flex;flex-direction:column-reverse;gap:var(--sp-2)}
+.toast{padding:var(--sp-3) var(--sp-4);background:var(--text);color:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-size:var(--fs-sm);font-weight:500;animation:toastIn .25s;display:flex;align-items:center;gap:8px}
+.toast::before{content:"";width:3px;height:20px;border-radius:2px;background:var(--success);flex-shrink:0}
+.toast.warning::before{background:var(--warning)}
+.toast.error::before{background:var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.app-footer{padding:var(--sp-4) var(--sp-6);border-top:1px solid var(--border);background:var(--surface);display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;color:var(--muted);font-size:var(--fs-xs)}
+/* Styles spécifiques pour la page Aide */
+.help-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);margin-bottom:var(--sp-4);box-shadow:var(--shadow-sm)}
+.help-card h3{display:flex;align-items:center;gap:10px;margin-bottom:var(--sp-2);font-size:var(--fs-lg);color:var(--text)}
+.help-card p{color:var(--text-2);margin-bottom:var(--sp-4);line-height:1.6}
+.help-whatsapp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#25D366;color:#fff;border-radius:var(--r);padding:var(--sp-3);font-weight:600;font-size:var(--fs-md);text-decoration:none;transition:all .2s;box-shadow:0 4px 15px rgba(37,211,102,.3)}
+.help-whatsapp-btn:hover{background:#1da851;transform:translateY(-2px)}
+.help-icon{width:48px;height:48px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:var(--sp-2)}
+@media(max-width:1100px){:root{--sidebar-w:clamp(200px,18vw,240px)}.global-search{width:clamp(140px,16vw,200px)}.pos-layout{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}}
+@media(max-width:800px){:root{--sidebar-w:280px}.sidebar{transform:translateX(-100%);width:280px;min-width:280px}body.menu-open .sidebar{transform:translateX(0)}body.menu-open::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;backdrop-filter:blur(2px)}.main-wrapper{margin-left:0;width:100%}.mobile-menu-btn{display:inline-flex}.topbar{padding:0 var(--sp-3);height:56px}.page-heading h1{font-size:var(--fs-md)}.page-heading p{display:none}.global-search{display:none}.top-user{display:none}.main-content{padding:var(--sp-4) var(--sp-3)}.page-actions{flex-direction:column;align-items:stretch}.page-actions .action-group{width:100%}.page-actions .btn,.page-actions select{flex:1}.pos-layout{grid-template-columns:1fr}.app-footer{flex-direction:column}.panel-header{flex-direction:column;align-items:flex-start}.panel-header select,.small-search{width:100%;max-width:none}.settings-actions{flex-direction:column}}
+@media(max-width:480px){.login-box{padding:var(--sp-6) var(--sp-5)}.stat-grid{grid-template-columns:1fr}.finance-summary{grid-template-columns:1fr}.report-stat-grid{grid-template-columns:1fr}.pos-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toast-container{right:var(--sp-3);bottom:var(--sp-3);width:calc(100% - 2*var(--sp-3))}}
+@media print{.sidebar,.topbar,.app-footer,.page-actions,.toolbar,button,.pagination,.mobile-menu-btn{display:none!important}.main-wrapper{width:100%!important;margin:0!important}.main-content{padding:0!important}.page-section{display:none!important}.page-section.active{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<section id="login-screen" class="login-screen">
+<div class="login-box">
+<div class="login-logo"><div class="logo-mark">B</div><div><h1>BALEDI</h1><span>Gestion Commerciale</span></div></div>
+<div id="login-mode-badge" class="mode-badge">Firebase multi-entreprises</div>
+<div class="login-title"><h2>Connexion</h2><p id="login-subtitle">Accédez à votre espace entreprise</p></div>
+<form id="login-form">
+<div class="form-group"><label for="login-username" id="login-username-label">Email</label><input type="email" id="login-username" placeholder="votre@email.com" autocomplete="username" required></div>
+<div class="form-group"><label for="login-password">Mot de passe</label><div class="password-box"><input type="password" id="login-password" placeholder="Votre mot de passe" autocomplete="current-password" required><button type="button" id="toggle-password" class="password-toggle">Afficher</button></div></div>
+<button type="submit" class="btn btn-primary btn-full">Se connecter</button>
+<button type="button" id="forgot-password-btn" style="background:none;border:0;color:var(--muted);font-size:var(--fs-xs);text-align:right;width:100%;margin-top:6px;padding:4px;">Mot de passe oublié ?</button>
+<div class="login-divider">ou</div>
+<button type="button" id="signup-btn" class="btn btn-secondary btn-full">Créer un compte</button>
+<button type="button" id="offline-login-btn" class="btn btn-secondary btn-full" style="margin-top:10px;">Mode Démo (hors ligne)</button>
+<p id="login-error" class="login-error"></p>
+</form>
+<!-- NOUVEAU : Lien d'aide sur la page de connexion -->
+<div style="text-align:center;margin-top:15px;font-size:12px;">
+    <a href="https://wa.me/243977300472?text=Bonjour%20Ing%C3%A9nieur%20BALEDI%2C%20j%27ai%20besoin%20d%27aide%20pour%20me%20connecter%20%C3%A0%20mon%20compte." target="_blank" style="color:var(--muted);text-decoration:none;">Besoin d'aide ? Contactez le support</a>
+</div>
+<div class="login-footer"><span>BALEDI CORE</span><small>Gestion commerciale • Multi-entreprises • Offline-ready</small></div>
+</div>
+</section>
+
+<section id="company-screen" class="login-screen hidden">
+<div class="login-box">
+<div class="login-logo"><div class="logo-mark">B</div><div><h1>BALEDI</h1><span>Gestion Commerciale</span></div></div>
+<div class="login-title"><h2>Sélectionner une entreprise</h2><p id="company-user-email">—</p></div>
+<div id="company-list" class="company-list"><div class="empty-state">Chargement...</div></div>
+<button id="company-create-btn" class="btn btn-primary btn-full hidden">+ Créer ma première entreprise</button>
+<button id="company-logout" class="btn btn-secondary btn-full" style="margin-top:10px;">Déconnexion</button>
+</div>
+</section>
+
+<div id="app-screen" class="app-screen hidden">
+<aside id="sidebar" class="sidebar">
+<div class="sidebar-brand"><div class="logo-mark">B</div><div class="brand-text"><strong>BALEDI</strong><span id="sidebar-company-name">Gestion Commerciale</span></div></div>
+<div class="sidebar-user"><div class="user-avatar">A</div><div><strong id="sidebar-user-name">Administrateur</strong><span id="sidebar-user-role">Administrateur</span></div></div>
+<nav class="sidebar-nav">
+<div class="nav-title">Gestion</div>
+<button class="nav-item active" data-section="dashboard"><span class="nav-icon">▦</span><span>Tableau de bord</span></button>
+<button class="nav-item" data-section="pos"><span class="nav-icon">▣</span><span>Point de vente</span></button>
+<button class="nav-item" data-section="produits"><span class="nav-icon">▤</span><span>Produits & Stock</span></button>
+<button class="nav-item" data-section="mouvements"><span class="nav-icon">⇅</span><span>Mouvements stock</span></button>
+<button class="nav-item" data-section="achats"><span class="nav-icon">↓</span><span>Achats</span></button>
+<button class="nav-item" data-section="clients"><span class="nav-icon">♙</span><span>Clients</span></button>
+<button class="nav-item" data-section="fournisseurs"><span class="nav-icon">♧</span><span>Fournisseurs</span></button>
+<div class="nav-title">Finances</div>
+<button class="nav-item" data-section="finances"><span class="nav-icon">$</span><span>Finances</span></button>
+<button class="nav-item" data-section="employes"><span class="nav-icon">♟</span><span>Employés</span></button>
+<button class="nav-item" data-section="factures"><span class="nav-icon">▧</span><span>Factures</span></button>
+<div class="nav-title">Analyse</div>
+<button class="nav-item" data-section="rapports"><span class="nav-icon">▥</span><span>Rapports</span></button>
+<button class="nav-item" data-section="alertes"><span class="nav-icon">!</span><span>Alertes</span><span id="alert-badge" class="nav-badge">0</span></button>
+<div class="nav-title">Administration</div>
+<button class="nav-item" data-section="membres"><span class="nav-icon">♛</span><span>Membres</span></button>
+<button class="nav-item" data-section="audit"><span class="nav-icon">◷</span><span>Journal d'activité</span></button>
+<!-- NOUVEAU : Bouton Aide -->
+<button class="nav-item" data-section="aide" style="color:#a78bfa;"><span class="nav-icon">💬</span><span>Aide & Abonnement</span></button>
+<button class="nav-item" data-section="corbeille"><span class="nav-icon">⌫</span><span>Corbeille</span></button>
+<button class="nav-item" data-section="parametres"><span class="nav-icon">⚙</span><span>Paramètres</span></button>
+</nav>
+<div class="sidebar-bottom"><button id="sidebar-logout" class="logout-btn">⇥ Déconnexion</button></div>
+</aside>
+
+<div class="main-wrapper">
+<header class="topbar">
+<button id="mobile-menu" class="mobile-menu-btn" type="button">☰</button>
+<div class="page-heading"><h1 id="page-title">Tableau de bord</h1><p id="page-subtitle">Vue générale</p></div>
+<div class="topbar-actions">
+<div class="global-search"><input type="search" id="global-search" placeholder="Rechercher..." autocomplete="off"><span>⌕</span></div>
+<button id="dark-mode-toggle" class="icon-btn" type="button" title="Mode sombre">◐</button>
+<button id="top-alert-button" class="icon-btn notification-btn" type="button">!<span id="top-alert-count">0</span></button>
+<div class="top-user"><div class="top-avatar">A</div><div><strong id="top-user-name">Administrateur</strong><small id="top-user-role">Administrateur</small></div></div>
+</div>
+</header>
+
+<main class="main-content">
+<section id="page-dashboard" class="page-section active" data-page="dashboard">
+<div class="page-actions"><div><h2>Tableau de bord</h2><p>Vue intelligente de votre entreprise.</p></div><div class="action-group"><button class="btn btn-secondary" id="dashboard-refresh">Actualiser</button><button class="btn btn-primary" data-section-action="pos">Nouvelle vente</button></div></div>
+<div class="stat-grid">
+<div class="stat-card"><div class="stat-label">CA aujourd'hui</div><div id="ca-today" class="stat-value">0</div><div class="stat-note">Chiffre d'affaires</div></div>
+<div class="stat-card"><div class="stat-label">CA du mois</div><div id="ca-month" class="stat-value">0</div><div class="stat-note">Depuis le début du mois</div></div>
+<div class="stat-card"><div class="stat-label">Résultat estimé</div><div id="profit" class="stat-value">0</div><div class="stat-note">Marge / résultat</div></div>
+<div class="stat-card"><div class="stat-label">Ventes</div><div id="sales-count" class="stat-value">0</div><div class="stat-note">Transactions</div></div>
+<div class="stat-card"><div class="stat-label">Produits</div><div id="products-count" class="stat-value">0</div><div class="stat-note">Références actives</div></div>
+<div class="stat-card warning"><div class="stat-label">Stock faible</div><div id="stock-low" class="stat-value">0</div><div class="stat-note">Réappro. nécessaire</div></div>
+<div class="stat-card danger"><div class="stat-label">Ruptures</div><div id="stock-out" class="stat-value">0</div><div class="stat-note">Indisponibles</div></div>
+<div class="stat-card"><div class="stat-label">Dépenses du mois</div><div id="expenses-month" class="stat-value">0</div><div class="stat-note">Charges</div></div>
+</div>
+<div class="dashboard-grid"><div class="panel"><div class="panel-header"><div><h3>Évolution des ventes</h3><p>Performance commerciale</p></div><select id="sales-chart-period"><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="90">90 jours</option></select></div><div class="chart-container"><canvas id="sales-chart"></canvas></div></div>
+<div class="panel"><div class="panel-header"><div><h3>Alertes prioritaires</h3><p>Attention requise</p></div></div><div id="priority-alerts" class="alert-list"><div class="empty-state">Aucune alerte.</div></div></div></div>
+<div class="dashboard-grid"><div class="panel"><div class="panel-header"><div><h3>Top produits</h3></div></div><div id="top-products" class="ranking-list"><div class="empty-state">Aucune donnée.</div></div></div>
+<div class="panel"><div class="panel-header"><div><h3>Dernières ventes</h3></div></div><div id="recent-sales" class="recent-list"><div class="empty-state">Aucune vente.</div></div></div></div>
+</section>
+
+<section id="page-pos" class="page-section" data-page="pos">
+<div class="page-actions"><div><h2>Point de vente</h2><p>Créer et enregistrer une vente.</p></div><button id="clear-cart" class="btn btn-secondary">Vider le panier</button></div>
+<div class="pos-layout"><div class="panel"><div class="panel-header"><div><h3>Produits</h3><p>Sélectionnez les articles</p></div><input type="search" id="pos-search" class="small-search" placeholder="Rechercher..."></div><div id="pos-products" class="pos-product-grid"></div></div>
+<div class="panel"><div class="panel-header"><div><h3>Panier</h3><p id="cart-count">0 article</p></div></div><div id="cart-items" class="cart-items"><div class="empty-state">Panier vide.</div></div>
+<div class="cart-form"><div class="form-group"><label for="pos-client">Client</label><select id="pos-client"><option value="">Client comptant</option></select></div><div class="form-group"><label for="pos-discount">Remise</label><input type="number" id="pos-discount" value="0" min="0" step="0.01"></div><div class="form-group"><label for="pos-payment">Paiement</label><select id="pos-payment"><option value="cash">Espèces</option><option value="mobile">Mobile Money</option><option value="bank">Banque</option><option value="card">Carte</option><option value="credit">Crédit</option></select></div></div>
+<div class="cart-totals"><div><span>Sous-total</span><strong id="cart-subtotal">0</strong></div><div><span>Remise</span><strong id="cart-discount-total">0</strong></div><div><span>Taxe</span><strong id="cart-tax">0</strong></div><div class="total-row"><span>Total</span><strong id="cart-total">0</strong></div></div>
+<button id="complete-sale" class="btn btn-primary btn-full">Enregistrer la vente</button></div></div>
+</section>
+
+<section id="page-produits" class="page-section" data-page="produits">
+<div class="page-actions"><div><h2>Produits & Stock</h2><p>Gestion de l'inventaire.</p></div><button id="new-product" class="btn btn-primary">+ Nouveau produit</button></div>
+<div class="toolbar"><input type="search" id="product-search" placeholder="Rechercher..."><select id="product-category-filter"><option value="">Toutes catégories</option></select><select id="product-stock-filter"><option value="">Tous stocks</option><option value="normal">Normal</option><option value="low">Faible</option><option value="out">Rupture</option></select></div>
+<div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Produit</th><th>Code</th><th>Catégorie</th><th>Prix achat</th><th>Prix vente</th><th>Stock</th><th>Stock min.</th><th>Fournisseur</th><th>Actions</th></tr></thead><tbody id="products-table-body"></tbody></table></div><div id="products-pagination"></div></div>
+</section>
+
+<section id="page-mouvements" class="page-section" data-page="mouvements">
+<div class="page-actions"><div><h2>Mouvements de stock</h2><p>Historique des entrées/sorties.</p></div><select id="movement-type-filter"><option value="">Tous types</option><option value="in">Entrées</option><option value="out">Sorties</option><option value="adjust">Ajustements</option></select></div>
+<div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Produit</th><th>Type</th><th>Qté</th><th>Avant</th><th>Après</th><th>Motif</th><th>Réf.</th><th>Utilisateur</th></tr></thead><tbody id="movements-table-body"></tbody></table></div><div id="movements-pagination"></div></div>
+</section>
+
+<section id="page-achats" class="page-section" data-page="achats"><div class="page-actions"><div><h2>Achats</h2><p>Entrées de stock.</p></div><button id="new-purchase" class="btn btn-primary">+ Nouvel achat</button></div><div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Fournisseur</th><th>Produit</th><th>Qté</th><th>Coût unit.</th><th>Total</th><th>Actions</th></tr></thead><tbody id="purchases-table-body"></tbody></table></div></div></section>
+
+<section id="page-clients" class="page-section" data-page="clients"><div class="page-actions"><div><h2>Clients</h2><p>Gestion des clients.</p></div><button id="new-client" class="btn btn-primary">+ Nouveau client</button></div><div class="toolbar"><input type="search" id="client-search" placeholder="Rechercher..."></div><div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Nom</th><th>Téléphone</th><th>Adresse</th><th>Achats</th><th>Total</th><th>Crédit</th><th>Actions</th></tr></thead><tbody id="clients-table-body"></tbody></table></div><div id="clients-pagination"></div></div></section>
+
+<section id="page-fournisseurs" class="page-section" data-page="fournisseurs"><div class="page-actions"><div><h2>Fournisseurs</h2></div><button id="new-supplier" class="btn btn-primary">+ Nouveau fournisseur</button></div><div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Nom</th><th>Contact</th><th>Téléphone</th><th>Adresse</th><th>Achats</th><th>Total</th><th>Actions</th></tr></thead><tbody id="suppliers-table-body"></tbody></table></div></div></section>
+
+<section id="page-finances" class="page-section" data-page="finances"><div class="page-actions"><div><h2>Finances</h2></div><button id="new-expense" class="btn btn-primary">+ Nouvelle dépense</button></div><div class="finance-summary"><div class="summary-card"><span>Revenus</span><strong id="finance-revenue">0</strong></div><div class="summary-card"><span>Dépenses</span><strong id="finance-expenses">0</strong></div><div class="summary-card"><span>Marge brute</span><strong id="finance-gross-margin">0</strong></div><div class="summary-card"><span>Résultat net</span><strong id="finance-net-result">0</strong></div></div><div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Montant</th><th>Catégorie</th><th>Actions</th></tr></thead><tbody id="finance-table-body"></tbody></table></div></div></section>
+
+<section id="page-employes" class="page-section" data-page="employes"><div class="page-actions"><div><h2>Employés</h2></div><button id="new-employee" class="btn btn-primary">+ Nouvel employé</button></div><div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Nom</th><th>Fonction</th><th>Téléphone</th><th>Date embauche</th><th>Salaire</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="employees-table-body"></tbody></table></div></div></section>
+
+<section id="page-factures" class="page-section" data-page="factures"><div class="page-actions"><div><h2>Factures</h2></div></div><div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Numéro</th><th>Date</th><th>Client</th><th>Total</th><th>Paiement</th><th>Actions</th></tr></thead><tbody id="invoices-table-body"></tbody></table></div></div></section>
+
+<section id="page-rapports" class="page-section" data-page="rapports"><div class="page-actions"><div><h2>Rapports</h2></div><div class="action-group"><select id="report-period"><option value="daily">Aujourd'hui</option><option value="weekly">Cette semaine</option><option value="monthly" selected>Ce mois</option><option value="yearly">Cette année</option></select><button id="generate-report" class="btn btn-primary">Générer</button><button id="print-report" class="btn btn-secondary">Imprimer</button></div></div><div id="reports-content" class="report-content"></div></section>
+
+<section id="page-alertes" class="page-section" data-page="alertes"><div class="page-actions"><div><h2>Alertes</h2></div><button id="refresh-alerts" class="btn btn-secondary">Actualiser</button></div><div id="alerts-content" class="alerts-page"></div></section>
+
+<!-- NOUVELLE SECTION : AIDE ET ABONNEMENT -->
+<section id="page-aide" class="page-section" data-page="aide">
+    <div class="page-actions">
+        <div>
+            <h2>Aide & Abonnement</h2>
+            <p>Support technique et gestion de vos accréditations.</p>
+        </div>
+    </div>
+    
+    <div class="dashboard-grid" style="grid-template-columns:1fr;">
+        <div class="help-card">
+            <h3><div class="help-icon">🛠️</div> Assistance Technique Dédiée</h3>
+            <p>BALEDI CORE place l'excellence opérationnelle au cœur de ses priorités. Notre équipe d'experts est dédiée à la continuité et à la croissance de votre activité. Que ce soit pour une assistance technique, une demande de formation ou la gestion de vos accréditations, notre Promoteur & Ingénieur Principal se tient à votre entière disposition pour vous accompagner vers le succès.</p>
+            <a href="#" id="wa-support-btn" target="_blank" class="help-whatsapp-btn">
+                💬 Contacter le Support Technique
+            </a>
+        </div>
+
+        <div class="help-card">
+            <h3><div class="help-icon">💳</div> Gestion de l'Abonnement</h3>
+            <p>Pour garantir la pérennité et la sécurité de vos données, votre accès est géré via un abonnement professionnel. Pour procéder au renouvellement de votre licence, obtenir une facture ou discuter des modalités de paiement (Mobile Money, Virement, etc.), veuillez contacter directement la direction.</p>
+            <a href="#" id="wa-abonnement-btn" target="_blank" class="help-whatsapp-btn">
+                🔄 Renouveler mon Abonnement
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="page-membres" class="page-section" data-page="membres">
+<div class="page-actions"><div><h2>Membres de l'entreprise</h2><p>Gérer les accès et rôles.</p></div><button id="new-member" class="btn btn-primary">+ Inviter un membre</button></div>
+<div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Utilisateur</th><th>Email</th><th>Rôle</th><th>Depuis</th><th>Actions</th></tr></thead><tbody id="members-table-body"></tbody></table></div></div>
+</section>
+
+<section id="page-audit" class="page-section" data-page="audit">
+<div class="page-actions"><div><h2>Journal d'activité</h2><p>Historique immuable des opérations.</p></div><button id="verify-audit" class="btn btn-secondary">🔒 Vérifier l'intégrité</button></div>
+<div class="panel table-panel"><div class="table-wrapper"><table><thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Module</th><th>Détails</th><th>Hash</th></tr></thead><tbody id="audit-table-body"></tbody></table></div><div id="audit-pagination"></div></div>
+</section>
+
+<section id="page-corbeille" class="page-section" data-page="corbeille"><div class="page-actions"><div><h2>Corbeille</h2></div><button id="empty-trash" class="btn btn-danger">Vider</button></div><div id="trash-content" class="trash-content"></div></section>
+
+<section id="page-parametres" class="page-section" data-page="parametres">
+<div class="page-actions"><div><h2>Paramètres</h2></div></div>
+<div class="settings-grid">
+<div class="panel"><div class="panel-header"><div><h3>Entreprise</h3></div></div><div class="form-grid"><div class="form-group"><label>Nom</label><input type="text" id="company-name"></div><div class="form-group"><label>Téléphone</label><input type="text" id="company-phone"></div><div class="form-group full"><label>Adresse</label><input type="text" id="company-address"></div></div></div>
+<div class="panel"><div class="panel-header"><div><h3>Ventes</h3></div></div><div class="form-grid"><div class="form-group"><label>Devise</label><select id="currency"><option value="USD">USD</option><option value="CDF">CDF</option></select></div><div class="form-group"><label>Taxe (%)</label><input type="number" id="tax-rate" min="0" step="0.01" value="0"></div><div class="form-group"><label>Préfixe facture</label><input type="text" id="invoice-prefix" value="BC-"></div></div></div>
+<div class="panel"><div class="panel-header"><div><h3>Sauvegarde</h3></div></div><div class="backup-info"><div><span>Dernière sauvegarde</span><strong id="last-save">Jamais</strong></div><div><span>Mode</span><strong id="storage-mode">Local</strong></div></div><div class="action-group settings-actions"><button id="save-settings" class="btn btn-primary">Enregistrer</button><button id="export-backup" class="btn btn-secondary">Exporter</button><label for="import-file" class="btn btn-secondary">Importer</label><input type="file" id="import-file" accept=".json" hidden></div></div>
+<div class="panel danger-panel"><div class="panel-header"><div><h3>Zone sensible</h3></div></div><div style="padding:0 var(--sp-5) var(--sp-5)"><button id="reset-database" class="btn btn-danger">Réinitialiser</button></div></div>
+</div>
+</section>
+</main>
+<footer class="app-footer"><span>BALEDI GESTION COMMERCIALE</span><span>BALEDI CORE • Firebase Commercial</span><span id="auto-save-status">Sauvegarde auto</span></footer>
+</div></div>
+
+<div id="app-modal" class="modal-overlay hidden" aria-hidden="true"><div class="modal-box"><div class="modal-header"><h3 id="modal-title">Formulaire</h3><button id="modal-close" class="modal-close" type="button">×</button></div><div id="modal-body" class="modal-body"></div><div id="modal-footer" class="modal-footer"></div></div></div>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+"use strict";
+const FIREBASE_CONFIG={apiKey:"AIzaSyBg-1Skznbn6MRQSrjaqlTcAm9NIJVhBi4",authDomain:"baledi-commercial.firebaseapp.com",databaseURL:"https://baledi-commercial-default-rtdb.firebaseio.com",projectId:"baledi-commercial",storageBucket:"baledi-commercial.firebasestorage.app",messagingSenderId:"706895862869",appId:"1:706895862869:web:5f31ed61875d86206408dc"};
+const FIREBASE_READY=!FIREBASE_CONFIG.apiKey.includes("REPLACE");
+const APP_KEY="BALEDI_GESTION_COMMERCIALE_V1",SESSION_KEY="BALEDI_GC_SESSION_V1",THEME_KEY="BALEDI_THEME",PAGE_SIZE=20;
+const DEFAULT_DATA={settings:{companyName:"BALEDI GESTION COMMERCIALE",companyPhone:"",companyAddress:"",currency:"USD",taxRate:0,invoicePrefix:"BC-",invoiceNext:1},products:[{id:"P001",name:"Riz 25 kg",code:"RIZ25",category:"Alimentation",buyPrice:18,sellPrice:25,qty:20,minStock:5,supplier:"Fournisseur principal",createdAt:new Date().toISOString(),deleted:false},{id:"P002",name:"Huile 5 L",code:"HUILE5",category:"Alimentation",buyPrice:8,sellPrice:12,qty:15,minStock:4,supplier:"Fournisseur principal",createdAt:new Date().toISOString(),deleted:false},{id:"P003",name:"Sucre 1 kg",code:"SUC1",category:"Alimentation",buyPrice:1,sellPrice:1.5,qty:40,minStock:10,supplier:"Fournisseur principal",createdAt:new Date().toISOString(),deleted:false}],clients:[{id:"C001",name:"Client comptant",phone:"",address:"",purchases:0,totalPurchases:0,credit:0,createdAt:new Date().toISOString(),deleted:false}],suppliers:[{id:"S001",name:"Fournisseur principal",contact:"",phone:"",address:"",purchases:0,total:0,createdAt:new Date().toISOString(),deleted:false}],sales:[],purchases:[],finances:[],employees:[],invoices:[],audit:[],trash:[],stockMovements:[],users:[]};
+let DB=null,session=null,cart=[],currentSection="dashboard",_syncTimer=null;
+const _pageState={};const _syncedAudit=new Set();
+const Storage={mode:"local",companyId:null,companyName:null,userRole:null,
+    async load(){if(this.mode==="firebase"&&this.companyId&&firebase.apps.length){try{const snap=await firebase.database().ref("companies/"+this.companyId).once("value");const r=snap.val();if(r)return deepMerge(cloneDefault(),r);}catch(e){console.warn("FB load:",e);}}try{const raw=localStorage.getItem(APP_KEY+"_"+(this.companyId||"local"));if(raw)return deepMerge(cloneDefault(),JSON.parse(raw));}catch(e){console.error(e);}return cloneDefault();},
+    save(db){try{localStorage.setItem(APP_KEY+"_"+(this.companyId||"local"),JSON.stringify(db));}catch(e){console.error("Local save:",e);}if(this.mode==="firebase"&&this.companyId&&firebase.apps.length){clearTimeout(_syncTimer);_syncTimer=setTimeout(()=>syncToFirebase(db),400);}}
+};
+async function syncToFirebase(db){if(!firebase.apps.length||!Storage.companyId)return;const base="companies/"+Storage.companyId;const updates={};for(const col of["settings","products","clients","suppliers","sales","purchases","finances","employees","invoices","trash","stockMovements"]){updates[base+"/"+col]=db[col]||{};}try{await firebase.database().ref().update(updates);const unsynced=(db.audit||[]).filter(a=>!_syncedAudit.has(a.id));for(const entry of unsynced){try{await firebase.database().ref(`${base}/audit/${entry.id}`).set(entry);_syncedAudit.add(entry.id);}catch(e){break;}}if($("auto-save-status"))$("auto-save-status").textContent="✓ Synchronisé "+new Date().toLocaleTimeString("fr-FR");}catch(e){console.warn("Firebase sync:",e);if($("auto-save-status"))$("auto-save-status").textContent="⚠ Sync échouée";}}
+const $=id=>document.getElementById(id);
+const all=sel=>document.querySelectorAll(sel);
+const setText=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+const setValue=(id,v)=>{const el=$(id);if(el)el.value=v??"";};
+function uid(p="ID"){return(p+Date.now().toString(36)+Math.random().toString(36).substring(2,9)).toUpperCase();}
+function todayISO(){return new Date().toISOString().split("T")[0];}
+function formatDate(d){if(!d)return"-";try{return new Date(d).toLocaleDateString("fr-FR");}catch{return"-";}}
+function formatDateTime(d){if(!d)return"-";try{return new Date(d).toLocaleString("fr-FR");}catch{return"-";}}
+function money(v){const n=Number(v)||0;const c=(DB&&DB.settings&&DB.settings.currency)||"USD";return new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+" "+c;}
+function escapeHTML(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
+function activeItems(a){return(a||[]).filter(i=>!i.deleted);}
+function debounce(fn,ms=250){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
+function deepMerge(b,p){if(Array.isArray(p))return p.slice();if(p&&typeof p==="object"&&b&&typeof b==="object"&&!Array.isArray(b)){const o={...b};for(const k of Object.keys(p))o[k]=k in b?deepMerge(b[k],p[k]):p[k];return o;}return p===undefined?b:p;}
+function cloneDefault(){return JSON.parse(JSON.stringify(DEFAULT_DATA));}
+function simpleHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,"0");}
+function toast(msg,type="success"){const c=$("toast-container");if(!c)return;const el=document.createElement("div");el.className="toast "+type;el.textContent=msg;c.appendChild(el);setTimeout(()=>el.remove(),3500);}
+function audit(action,module,details=""){if(!DB.audit)DB.audit=[];const prev=DB.audit[0];const entry={id:uid("AUD"),date:new Date().toISOString(),user:(session&&(session.name||session.email))||"Système",action,module,details,prevHash:(prev&&prev.hash)||"GENESIS"};entry.hash=simpleHash(JSON.stringify({id:entry.id,date:entry.date,user:entry.user,action:entry.action,module:entry.module,details:entry.details,prevHash:entry.prevHash}));DB.audit.unshift(entry);if(DB.audit.length>1000)DB.audit=DB.audit.slice(0,1000);Storage.save(DB);}
+function verifyAuditIntegrity(){const a=DB.audit||[];if(!a.length){toast("Journal vide.","warning");return;}let prev="GENESIS";const rev=[...a].reverse();for(const e of rev){if(e.prevHash!==prev){toast("⚠ Rupture à "+e.id,"error");return;}const exp=simpleHash(JSON.stringify({id:e.id,date:e.date,user:e.user,action:e.action,module:e.module,details:e.details,prevHash:e.prevHash}));if(e.hash!==exp){toast("⚠ Entrée modifiée : "+e.id,"error");return;}prev=e.hash;}toast("✓ Chaîne intacte ("+a.length+" entrées)","success");}
+function recordStockMovement(pid,pname,type,qty,before,after,reason,ref){if(!DB.stockMovements)DB.stockMovements=[];DB.stockMovements.unshift({id:uid("MV"),date:new Date().toISOString(),productId:pid,productName:pname,type,qty,qtyBefore:before,qtyAfter:after,reason,ref,user:(session&&(session.name||session.email))||"Système",deleted:false});if(DB.stockMovements.length>5000)DB.stockMovements=DB.stockMovements.slice(0,5000);}
+function paginate(list,key){if(!_pageState[key])_pageState[key]={page:0};const st=_pageState[key];const total=list.length;const totalPages=Math.max(1,Math.ceil(total/PAGE_SIZE));if(st.page>=totalPages)st.page=totalPages-1;const start=st.page*PAGE_SIZE;return{items:list.slice(start,start+PAGE_SIZE),page:st.page,totalPages,total};}
+function renderPager(cid,key,res,onChange){const c=$(cid);if(!c)return;if(res.totalPages<=1){c.innerHTML="";return;}c.innerHTML=`<div class="pagination"><button ${res.page===0?"disabled":""} onclick="_pageState['${key}'].page=${res.page-1};${onChange}()">‹ Précédent</button><span>Page ${res.page+1} / ${res.totalPages} — ${res.total} entrées</span><button ${res.page>=res.totalPages-1?"disabled":""} onclick="_pageState['${key}'].page=${res.page+1};${onChange}()">Suivant ›</button></div>`;}
+function initFirebase(){if(!FIREBASE_READY)return false;try{if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);return true;}catch(e){console.error(e);return false;}}
+function emailKey(email){return String(email||"").toLowerCase().replace(/\./g,",").replace(/@/g,"_at_");}
+async function registerUserEmail(user){if(!user||!user.email)return;const k=emailKey(user.email);try{await firebase.database().ref().update({[`emailIndex/${k}`]:user.uid,[`users/${user.uid}/email`]:user.email,[`users/${user.uid}/displayName`]:user.displayName||user.email});}catch(e){console.error(e);}}
+function initLogin(){
+    if(FIREBASE_READY){$("login-username").type="email";$("login-username").placeholder="votre@email.com";$("login-username-label").textContent="Email";$("login-mode-badge").textContent="Firebase multi-entreprises";$("offline-login-btn").classList.remove("hidden");}
+    else{$("login-username").type="text";$("login-username").placeholder="Identifiant";$("login-username-label").textContent="Identifiant";$("login-mode-badge").textContent="Mode local (démo)";$("offline-login-btn").classList.add("hidden");}
+    $("login-form").addEventListener("submit",async e=>{e.preventDefault();const u=$("login-username").value.trim(),p=$("login-password").value,err=$("login-error");if(err)err.textContent="";if(!u||!p){if(err)err.textContent="Remplissez tous les champs.";return;}if(FIREBASE_READY)await firebaseLoginFlow(u,p);else await localLogin(u,p);});
+    $("offline-login-btn").addEventListener("click",async()=>{await localLogin("Administrateur","Mech10@@");});
+    $("forgot-password-btn").addEventListener("click",async()=>{const email=prompt("Entrez votre email pour réinitialiser le mot de passe :");if(!email)return;try{await firebase.auth().sendPasswordResetEmail(email.trim());toast("Email de réinitialisation envoyé.","success");}catch(e){const m={"auth/user-not-found":"Aucun compte avec cet email.","auth/invalid-email":"Email invalide."};toast(m[e.code]||"Erreur : "+e.message,"error");}});
+    $("signup-btn").addEventListener("click",async()=>{const email=prompt("Votre email :");if(!email||!email.trim())return;const password=prompt("Choisissez un mot de passe (6 caractères minimum) :");if(!password||password.length<6){toast("Mot de passe trop court (6 caractères minimum).","error");return;}const err=$("login-error");if(err)err.textContent="";try{const cred=await firebase.auth().createUserWithEmailAndPassword(email.trim(),password);await registerUserEmail(cred.user);session={uid:cred.user.uid,email:cred.user.email,name:cred.user.email,mode:"firebase",loginAt:new Date().toISOString()};toast("Compte créé avec succès !","success");const companies=await loadUserCompanies(cred.user.uid);if(!companies||!Object.keys(companies).length){$("login-screen").classList.add("hidden");$("company-screen").classList.remove("hidden");$("company-user-email").textContent=cred.user.email;$("company-list").innerHTML='<div class="empty-state">Aucune entreprise associée.</div>';$("company-create-btn").classList.remove("hidden");}else{showCompanySelection(companies);}}catch(e){console.error(e);const m={"auth/email-already-in-use":"Cet email est déjà utilisé. Utilisez 'Se connecter'.","auth/invalid-email":"Email invalide.","auth/weak-password":"Mot de passe trop faible.","auth/operation-not-allowed":"Activez Email/Password dans Firebase Auth."};if(err)err.textContent=m[e.code]||("Erreur : "+e.message);toast("Inscription échouée.","error");}});
+    $("toggle-password").addEventListener("click",()=>{const i=$("login-password");if(i.type==="password"){i.type="text";$("toggle-password").textContent="Masquer";}else{i.type="password";$("toggle-password").textContent="Afficher";}});
+    if(FIREBASE_READY&&firebase.apps.length){firebase.auth().onAuthStateChanged(async user=>{if(user){await registerUserEmail(user);if(Storage.companyId)return;const companies=await loadUserCompanies(user.uid);session={uid:user.uid,email:user.email,name:user.displayName||user.email,mode:"firebase"};if(companies&&Object.keys(companies).length)showCompanySelection(companies);}});}
+}
+async function firebaseLoginFlow(email,password){const err=$("login-error");try{const cred=await firebase.auth().signInWithEmailAndPassword(email,password);await registerUserEmail(cred.user);const companies=await loadUserCompanies(cred.user.uid);session={uid:cred.user.uid,email:cred.user.email,name:cred.user.displayName||email,mode:"firebase",loginAt:new Date().toISOString()};if(!companies||!Object.keys(companies).length){$("login-screen").classList.add("hidden");$("company-screen").classList.remove("hidden");$("company-user-email").textContent=cred.user.email;$("company-list").innerHTML='<div class="empty-state">Aucune entreprise associée.</div>';$("company-create-btn").classList.remove("hidden");return;}showCompanySelection(companies);toast("Connexion réussie.","success");}catch(e){console.error(e);if(err)err.textContent=firebaseErrorMessage(e.code);toast("Échec.","error");}}
+function firebaseErrorMessage(c){const m={"auth/invalid-email":"Email invalide.","auth/user-disabled":"Compte désactivé.","auth/user-not-found":"Aucun compte.","auth/wrong-password":"Mot de passe incorrect.","auth/too-many-requests":"Trop de tentatives.","auth/network-request-failed":"Erreur réseau.","auth/invalid-login-credentials":"Identifiants invalides."};return m[c]||"Identifiants invalides.";}
+async function loadUserCompanies(uid){try{const s=await firebase.database().ref("users/"+uid+"/companies").once("value");return s.val()||{};}catch(e){return{};}}
+async function localLogin(username,password){const err=$("login-error");if(username==="Administrateur"&&password==="Mech10@@"){Storage.mode="local";Storage.companyId=null;DB=await Storage.load();await migrateLocalDB();session={uid:"LOCAL_ADMIN",name:"Administrateur",role:"Administrateur",mode:"local",loginAt:new Date().toISOString()};await saveSession();showApplication();audit("Connexion","Sécurité","Mode démo");toast("Mode démo activé.","success");return;}const users=DB?DB.users:((DB=await Storage.load()).users||[]);const user=users.find(u=>!u.deleted&&u.username===username);if(!user){if(err)err.textContent="Identifiant inconnu.";return;}if(user.passwordHash){const h=await hashPassword(password,user.salt||"");if(h!==user.passwordHash){if(err)err.textContent="Mot de passe incorrect.";return;}}else if(user.password&&user.password===password){user.salt=generateSalt();user.passwordHash=await hashPassword(password,user.salt);delete user.password;Storage.save(DB);}else{if(err)err.textContent="Mot de passe incorrect.";return;}Storage.mode="local";Storage.companyId=null;session={uid:user.id,name:user.name,role:user.role,mode:"local",loginAt:new Date().toISOString()};await saveSession();showApplication();audit("Connexion","Sécurité","Local "+user.username);toast("Connexion réussie.","success");}
+async function migrateLocalDB(){let ch=false;if(!DB.users)DB.users=[];if(!DB.users.length){const s=generateSalt();DB.users.push({id:"U001",name:"Administrateur",username:"Administrateur",salt:s,passwordHash:await hashPassword("Mech10@@",s),role:"Administrateur",status:"Actif",lastLogin:null,deleted:false});ch=true;}for(const u of DB.users){if(u.password&&!u.passwordHash){u.salt=u.salt||generateSalt();u.passwordHash=await hashPassword(u.password,u.salt);delete u.password;ch=true;}}if(!DB.stockMovements)DB.stockMovements=[];if(ch)Storage.save(DB);}
+async function sha256(t){if(!window.crypto||!crypto.subtle){return simpleHash(t);}const b=new TextEncoder().encode(t);const d=await crypto.subtle.digest("SHA-256",b);return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function hashPassword(pw,salt){return sha256(pw+"|"+salt+"|BALEDI_CORE_V3");}
+function generateSalt(){return uid("SALT");}
+async function saveSession(){if(session.mode==="local"){session.expiresAt=Date.now()+86400000;session.sig=simpleHash(JSON.stringify({uid:session.uid,role:session.role,expiresAt:session.expiresAt})+"|SIG");}localStorage.setItem(SESSION_KEY,JSON.stringify(session));}
+async function loadSession(){try{const raw=localStorage.getItem(SESSION_KEY);if(!raw)return null;const s=JSON.parse(raw);if(s.mode==="local"){if(!s.expiresAt||Date.now()>s.expiresAt)return null;const exp=simpleHash(JSON.stringify({uid:s.uid,role:s.role,expiresAt:s.expiresAt})+"|SIG");if(exp!==s.sig)return null;}return s;}catch{return null;}}
+function clearSession(){localStorage.removeItem(SESSION_KEY);session=null;}
+function showCompanySelection(companies){$("login-screen").classList.add("hidden");$("app-screen").classList.add("hidden");$("company-screen").classList.remove("hidden");$("company-user-email").textContent=session.email||session.name||"";$("company-create-btn").classList.toggle("hidden",Object.keys(companies).length>0);const list=$("company-list");list.innerHTML=Object.entries(companies).map(([id,info])=>`<button class="company-item" data-company-id="${escapeHTML(id)}"><strong>${escapeHTML(info.name||id)}</strong><span>${escapeHTML(info.role||"membre")}</span></button>`).join("");list.querySelectorAll(".company-item").forEach(btn=>btn.addEventListener("click",()=>selectCompany(btn.dataset.companyId,companies[btn.dataset.companyId])));}
+async function selectCompany(companyId,info){
+    document.querySelectorAll(".company-item").forEach(b=>{b.disabled=true;b.style.opacity="0.5";});
+    try {
+        const statusSnap = await firebase.database().ref(`companies/${companyId}/profile/status`).once("value");
+        const status = statusSnap.val() || "active";
+        if (status === "suspended") {
+            toast("Entreprise suspendue. Contactez l'administrateur BALEDI.", "error");
+            document.querySelectorAll(".company-item").forEach(b=>{b.disabled=false;b.style.opacity="1";});
+            return;
+        }
+        if (status === "deleted") {
+            toast("Cette entreprise n'existe plus.", "error");
+            document.querySelectorAll(".company-item").forEach(b=>{b.disabled=false;b.style.opacity="1";});
+            return;
+        }
+    } catch(e) { console.warn("Impossible de vérifier le statut", e); }
+
+    toast("Connexion à " + (info.name||companyId) + "...", "warning");
+    Storage.mode = "firebase";
+    Storage.companyId = companyId;
+    Storage.companyName = info.name || companyId;
+    Storage.userRole = info.role || "member";
+    session.companyId = companyId;
+    session.companyName = info.name;
+    session.role = info.role;
+    
+    $("login-screen").classList.add("hidden");
+    $("company-screen").classList.add("hidden");
+    $("app-screen").classList.remove("hidden");
+    
+    updateUserInterface();
+    navigate("dashboard");
+
+    try {
+        DB = await Storage.load();
+        (DB.audit||[]).forEach(a=>_syncedAudit.add(a.id));
+        await saveSession();
+        audit("Connexion","Entreprise","Entreprise : "+info.name);
+        renderEverything();
+        toast("Bienvenue dans " + (info.name||companyId), "success");
+    } catch (e) {
+        console.error("Erreur chargement DB:", e);
+        DB = cloneDefault();
+        renderEverything();
+        toast("Mode hors-ligne activé", "warning");
+    }
+}
+async function createCompanyForUser(name){if(!session||!session.uid||session.mode!=="firebase")return;const cid=uid("CO"),uidu=session.uid;const updates={};updates[`companies/${cid}/profile`]={name,createdAt:new Date().toISOString(),ownerId:uidu,status:"active"};updates[`companies/${cid}/users/${uidu}`]={role:"owner",joinedAt:new Date().toISOString(),name:session.name||session.email,email:session.email};updates[`users/${uidu}/companies/${cid}`]={name,role:"owner"};try{await firebase.database().ref().update(updates);toast("Entreprise créée : "+name,"success");const c=await loadUserCompanies(uidu);showCompanySelection(c);}catch(e){console.error(e);toast("Création échouée.","error");}}
+function showLogin(){$("login-screen").classList.remove("hidden");$("app-screen").classList.add("hidden");$("company-screen").classList.add("hidden");}
+function showApplication(){$("login-screen").classList.add("hidden");$("company-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");updateUserInterface();navigate("dashboard");renderEverything();}
+async function logout(){if(!confirm("Se déconnecter ?"))return;audit("Déconnexion","Sécurité","Déconnexion");if(session&&session.mode==="firebase"&&firebase.apps.length){try{await firebase.auth().signOut();}catch(e){}}clearSession();cart=[];Storage.mode="local";Storage.companyId=null;DB=null;showLogin();toast("Déconnecté.","success");}
+function updateUserInterface(){const n=(session&&(session.name||session.email))||"Utilisateur";const r=(session&&session.role)||"Utilisateur";const c=(session&&session.companyName)||(Storage.mode==="local"?"MODE DÉMO":"—");setText("sidebar-user-name",n);setText("sidebar-user-role",r);setText("top-user-name",n);setText("top-user-role",r);setText("sidebar-company-name",c);setText("storage-mode",Storage.mode==="firebase"?"Firebase (cloud)":"Local (offline)");}
+const PAGE_NAMES={dashboard:["Tableau de bord","Vue générale"],pos:["Point de vente","Créer une vente"],produits:["Produits & Stock","Gestion inventaire"],mouvements:["Mouvements de stock","Historique entrées/sorties"],achats:["Achats","Approvisionnements"],clients:["Clients","Gestion clients"],fournisseurs:["Fournisseurs","Gestion fournisseurs"],finances:["Finances","Revenus, dépenses, marges"],employes:["Employés","Personnel"],factures:["Factures","Historique"],rapports:["Rapports","Analyse commerciale"],alertes:["Alertes","Surveillance"],aide:["Aide & Abonnement","Support et gestion de licence"],membres:["Membres","Gestion des accès"],audit:["Journal d'activité","Historique immuable"],corbeille:["Corbeille","Éléments supprimés"],parametres:["Paramètres","Configuration"]};
+function navigate(section){if(!PAGE_NAMES[section])section="dashboard";currentSection=section;all(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section===section));all(".page-section").forEach(p=>p.classList.toggle("active",p.dataset.page===section));setText("page-title",PAGE_NAMES[section][0]);setText("page-subtitle",PAGE_NAMES[section][1]);document.body.classList.remove("menu-open");renderCurrentSection();}
+function initNavigation(){all(".nav-item").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.section)));all("[data-section-action]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.sectionAction)));$("mobile-menu")?.addEventListener("click",()=>document.body.classList.toggle("menu-open"));$("sidebar-logout")?.addEventListener("click",logout);$("top-alert-button")?.addEventListener("click",()=>navigate("alertes"));$("company-logout")?.addEventListener("click",()=>{if(firebase.apps.length)firebase.auth().signOut().catch(()=>{});clearSession();showLogin();});$("company-create-btn")?.addEventListener("click",async()=>{const n=prompt("Nom de votre entreprise ?");if(n&&n.trim())await createCompanyForUser(n.trim());});document.addEventListener("click",e=>{if(document.body.classList.contains("menu-open")){if(!e.target.closest("#sidebar")&&!e.target.closest("#mobile-menu"))document.body.classList.remove("menu-open");}});}
+function initTheme(){if(localStorage.getItem(THEME_KEY)==="dark")document.body.classList.add("dark");$("dark-mode-toggle")?.addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem(THEME_KEY,document.body.classList.contains("dark")?"dark":"light");renderSalesChart();});}
+function calculateDashboard(){const s=activeItems(DB.sales),p=activeItems(DB.products),t=todayISO(),m=t.substring(0,7);const tS=s.filter(x=>String(x.date).substring(0,10)===t);const mS=s.filter(x=>String(x.date).substring(0,7)===m);const caT=tS.reduce((a,x)=>a+Number(x.total||0),0),caM=mS.reduce((a,x)=>a+Number(x.total||0),0);const cost=mS.reduce((a,x)=>a+Number(x.costTotal||0),0);const exp=activeItems(DB.finances).filter(i=>i.type==="expense"&&String(i.date).substring(0,7)===m).reduce((a,i)=>a+Number(i.amount||0),0);const g=caM-cost,net=g-exp;const low=p.filter(x=>Number(x.qty)>0&&Number(x.qty)<=Number(x.minStock)).length;const out=p.filter(x=>Number(x.qty)<=0).length;setText("ca-today",money(caT));setText("ca-month",money(caM));setText("profit",money(net));setText("sales-count",s.length);setText("products-count",p.length);setText("stock-low",low);setText("stock-out",out);setText("expenses-month",money(exp));setText("finance-revenue",money(caM));setText("finance-expenses",money(exp));setText("finance-gross-margin",money(g));setText("finance-net-result",money(net));}
+function getAlerts(){const a=[];activeItems(DB.products).forEach(p=>{if(Number(p.qty)<=0)a.push({type:"danger",title:"Rupture",text:p.name+" épuisé."});else if(Number(p.qty)<=Number(p.minStock))a.push({type:"warning",title:"Stock faible",text:p.name+" à réapprovisionner."});});activeItems(DB.clients).filter(c=>Number(c.credit||0)>0).forEach(c=>a.push({type:"info",title:"Crédit client",text:c.name+" doit "+money(c.credit)}));return a;}
+function renderAlerts(){const a=getAlerts();setText("alert-badge",a.length);setText("top-alert-count",a.length);const p=$("priority-alerts");if(p)p.innerHTML=a.length?a.slice(0,8).map(x=>`<div class="alert-item"><div><strong>${escapeHTML(x.title)}</strong><span>${escapeHTML(x.text)}</span></div></div>`).join(""):'<div class="empty-state">Aucune alerte.</div>';const pg=$("alerts-content");if(pg)pg.innerHTML=a.length?a.map(x=>`<div class="alert-card ${x.type}"><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></div>`).join(""):'<div class="empty-state">Aucune alerte active.</div>';}
+function populateCategoryFilter(){const s=$("product-category-filter");if(!s)return;const c=[...new Set(activeItems(DB.products).map(p=>p.category).filter(Boolean))].sort();const v=s.value;s.innerHTML='<option value="">Toutes catégories</option>'+c.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("");s.value=v;}
+function renderProducts(){const tb=$("products-table-body");if(!tb)return;populateCategoryFilter();const res=paginate(activeItems(DB.products),"products");tb.innerHTML=res.items.length?res.items.map(p=>{let cls="";if(Number(p.qty)<=0)cls="danger";else if(Number(p.qty)<=Number(p.minStock))cls="warning";return`<tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.code)}</td><td>${escapeHTML(p.category)}</td><td>${money(p.buyPrice)}</td><td>${money(p.sellPrice)}</td><td><strong class="${cls}">${Number(p.qty)}</strong></td><td>${Number(p.minStock)}</td><td>${escapeHTML(p.supplier)}</td><td><div class="table-actions"><button class="table-btn" onclick="editProduct('${p.id}')">Modifier</button><button class="table-btn danger" onclick="deleteItem('products','${p.id}')">Supprimer</button></div></td></tr>`;}).join(""):'<tr><td colspan="9"><div class="empty-state">Aucun produit.</div></td></tr>';renderPager("products-pagination","products",res,"renderProducts");}
+function productForm(product=null){const isEdit=Boolean(product);openModal(isEdit?"Modifier produit":"Nouveau produit",`<div class="form-grid"><div class="form-group"><label>Nom</label><input id="f-product-name" value="${escapeHTML(product?.name||"")}" required></div><div class="form-group"><label>Code</label><input id="f-product-code" value="${escapeHTML(product?.code||"")}" required></div><div class="form-group"><label>Catégorie</label><input id="f-product-category" value="${escapeHTML(product?.category||"")}"></div><div class="form-group"><label>Fournisseur</label><input id="f-product-supplier" value="${escapeHTML(product?.supplier||"")}"></div><div class="form-group"><label>Prix achat</label><input type="number" step="0.01" min="0" id="f-product-buy" value="${product?.buyPrice??0}"></div><div class="form-group"><label>Prix vente</label><input type="number" step="0.01" min="0" id="f-product-sell" value="${product?.sellPrice??0}"></div><div class="form-group"><label>Stock</label><input type="number" step="1" min="0" id="f-product-qty" value="${product?.qty??0}"></div><div class="form-group"><label>Stock min</label><input type="number" step="1" min="0" id="f-product-min" value="${product?.minStock??0}"></div></div>`,[{text:"Annuler",className:"btn btn-secondary",action:closeModal},{text:isEdit?"Enregistrer":"Créer",className:"btn btn-primary",action:()=>{const d={name:$("f-product-name").value.trim(),code:$("f-product-code").value.trim().toUpperCase(),category:$("f-product-category").value.trim(),supplier:$("f-product-supplier").value.trim(),buyPrice:Number($("f-product-buy").value),sellPrice:Number($("f-product-sell").value),qty:Number($("f-product-qty").value),minStock:Number($("f-product-min").value)};if(!d.name||!d.code){toast("Nom et code requis.","error");return;}if(d.buyPrice<0||d.sellPrice<0||d.qty<0||d.minStock<0){toast("Valeurs négatives interdites.","error");return;}if(DB.products.find(p=>p.code===d.code&&(!product||p.id!==product.id))){toast("Code déjà utilisé.","error");return;}if(isEdit){const before=Number(product.qty);Object.assign(product,d);if(before!==Number(d.qty))recordStockMovement(product.id,product.name,"adjust",Number(d.qty)-before,before,Number(d.qty),"Ajustement manuel","");audit("Modification","Produits",d.name);}else{DB.products.push({id:uid("P"),...d,createdAt:new Date().toISOString(),deleted:false});audit("Création","Produits",d.name);}Storage.save(DB);closeModal();renderEverything();toast(isEdit?"Modifié.":"Créé.","success");}}]);}
+function editProduct(id){const p=DB.products.find(x=>x.id===id);if(p)productForm(p);}
+function renderClients(){const tb=$("clients-table-body");if(!tb)return;const res=paginate(activeItems(DB.clients),"clients");tb.innerHTML=res.items.length?res.items.map(c=>`
+    <tr>
+        <td><strong>${escapeHTML(c.name)}</strong></td>
+        <td>${escapeHTML(c.phone)}</td>
+        <td>${escapeHTML(c.address)}</td>
+        <td>${Number(c.purchases||0)}</td>
+        <td>${money(c.totalPurchases)}</td>
+        <td><strong style="color:${Number(c.credit)>0?"var(--danger)":"var(--success)"}">${money(c.credit)}</strong></td>
+        <td>
+            <div class="table-actions">
+                ${Number(c.credit)>0 ? `<button class="table-btn" style="color:var(--success);border-color:var(--success)" onclick="payCredit('${c.id}')">Encaisser dette</button>` : ''}
+                <button class="table-btn" onclick="editClient('${c.id}')">Modifier</button>
+                <button class="table-btn danger" onclick="deleteItem('clients','${c.id}')">Supprimer</button>
+            </div>
+        </td>
+    </tr>`).join(""):'<tr><td colspan="7"><div class="empty-state">Aucun client.</div></td></tr>';renderPager("clients-pagination","clients",res,"renderClients");}
+function payCredit(clientId){
+    const client = DB.clients.find(c => c.id === clientId);
+    if(!client || Number(client.credit) <= 0) return;
+    const amountStr = prompt(`Le client ${client.name} doit ${money(client.credit)}.\n\nQuel montant encaissez-vous aujourd'hui ? (En ${DB.settings.currency})`);
+    if(!amountStr) return;
+    const amount = Number(amountStr);
+    if(isNaN(amount) || amount <= 0) { toast("Montant invalide.", "error"); return; }
+    if(amount > Number(client.credit)) { toast("Le montant dépasse la dette du client.", "error"); return; }
+    client.credit = Number(client.credit) - amount;
+    DB.finances.unshift({id: uid("FIN"),date: new Date().toISOString(),type: "income",category: "Remboursement",description: "Remboursement dette : " + client.name,amount: amount,deleted: false});
+    audit("Remboursement", "Clients", `Client ${client.name} a payé ${money(amount)}`);
+    Storage.save(DB);renderEverything();
+    toast(`Remboursement de ${money(amount)} enregistré !`, "success");
+}
+function clientForm(c=null){const isEdit=Boolean(c);openModal(isEdit?"Modifier client":"Nouveau client",`<div class="form-grid"><div class="form-group"><label>Nom</label><input id="f-client-name" value="${escapeHTML(c?.name||"")}" required></div><div class="form-group"><label>Téléphone</label><input id="f-client-phone" value="${escapeHTML(c?.phone||"")}"></div><div class="form-group full"><label>Adresse</label><input id="f-client-address" value="${escapeHTML(c?.address||"")}"></div></div>`,[{text:"Annuler",className:"btn btn-secondary",action:closeModal},{text:isEdit?"Enregistrer":"Créer",className:"btn btn-primary",action:()=>{const d={name:$("f-client-name").value.trim(),phone:$("f-client-phone").value.trim(),address:$("f-client-address").value.trim()};if(!d.name){toast("Nom requis.","error");return;}if(isEdit)Object.assign(c,d);else DB.clients.push({id:uid("C"),...d,purchases:0,totalPurchases:0,credit:0,createdAt:new Date().toISOString(),deleted:false});audit(isEdit?"Modification":"Création","Clients",d.name);Storage.save(DB);closeModal();renderEverything();toast("OK.","success");}}]);}
+function editClient(id){const c=DB.clients.find(x=>x.id===id);if(c)clientForm(c);}
+function renderSuppliers(){const tb=$("suppliers-table-body");if(!tb)return;const l=activeItems(DB.suppliers);tb.innerHTML=l.length?l.map(s=>`<tr><td><strong>${escapeHTML(s.name)}</strong></td><td>${escapeHTML(s.contact)}</td><td>${escapeHTML(s.phone)}</td><td>${escapeHTML(s.address)}</td><td>${Number(s.purchases||0)}</td><td>${money(s.total)}</td><td><div class="table-actions"><button class="table-btn" onclick="editSupplier('${s.id}')">Modifier</button><button class="table-btn danger" onclick="deleteItem('suppliers','${s.id}')">Supprimer</button></div></td></tr>`).join(""):'<tr><td colspan="7"><div class="empty-state">Aucun fournisseur.</div></td></tr>';}
+function supplierForm(s=null){const isEdit=Boolean(s);openModal(isEdit?"Modifier fournisseur":"Nouveau fournisseur",`<div class="form-grid"><div class="form-group"><label>Nom</label><input id="f-s-name" value="${escapeHTML(s?.name||"")}" required></div><div class="form-group"><label>Contact</label><input id="f-s-contact" value="${escapeHTML(s?.contact||"")}"></div><div class="form-group"><label>Téléphone</label><input id="f-s-phone" value="${escapeHTML(s?.phone||"")}"></div><div class="form-group"><label>Adresse</label><input id="f-s-address" value="${escapeHTML(s?.address||"")}"></div></div>`,[{text:"Annuler",className:"btn btn-secondary",action:closeModal},{text:isEdit?"Enregistrer":"Créer",className:"btn btn-primary",action:()=>{const d={name:$("f-s-name").value.trim(),contact:$("f-s-contact").value.trim(),phone:$("f-s-phone").value.trim(),address:$("f-s-address").value.trim()};if(!d.name){toast("Nom requis.","error");return;}if(isEdit)Object.assign(s,d);else DB.suppliers.push({id:uid("S"),...d,purchases:0,total:0,createdAt:new Date().toISOString(),deleted:false});audit(isEdit?"Modification":"Création","Fournisseurs",d.name);Storage.save(DB);closeModal();renderEverything();toast("OK.","success");}}]);}
+function editSupplier(id){const s=DB.suppliers.find(x=>x.id===id);if(s)supplierForm(s);}
+function renderEmployees(){const tb=$("employees-table-body");if(!tb)return;const l=activeItems(DB.employees);tb.innerHTML=l.length?l.map(e=>`<tr><td><strong>${escapeHTML(e.name)}</strong></td><td>${escapeHTML(e.function)}</td><td>${escapeHTML(e.phone)}</td><td>${formatDate(e.hireDate)}</td><td>${money(e.salary)}</td><td>${escapeHTML(e.status)}</td><td><div class="table-actions"><button class="table-btn" onclick="editEmployee('${e.id}')">Modifier</button><button class="table-btn danger" onclick="deleteItem('employees','${e.id}')">Supprimer</button></div></td></tr>`).join(""):'<tr><td colspan="7"><div class="empty-state">Aucun employé.</div></td></tr>';}
+function employeeForm(e=null){const isEdit=Boolean(e);openModal(isEdit?"Modifier employé":"Nouvel employé",`<div class="form-grid"><div class="form-group"><label>Nom</label><input id="f-e-name" value="${escapeHTML(e?.name||"")}" required></div><div class="form-group"><label>Fonction</label><input id="f-e-fn" value="${escapeHTML(e?.function||"")}"></div><div class="form-group"><label>Téléphone</label><input id="f-e-phone" value="${escapeHTML(e?.phone||"")}"></div><div class="form-group"><label>Date embauche</label><input type="date" id="f-e-date" value="${e?.hireDate||todayISO()}"></div><div class="form-group"><label>Salaire</label><input type="number" step="0.01" min="0" id="f-e-salary" value="${e?.salary??0}"></div><div class="form-group"><label>Statut</label><select id="f-e-status"><option ${e?.status==="Actif"?"selected":""}>Actif</option><option ${e?.status==="Inactif"?"selected":""}>Inactif</option></select></div></div>`,[{text:"Annuler",className:"btn btn-secondary",action:closeModal},{text:isEdit?"Enregistrer":"Créer",className:"btn btn-primary",action:()=>{const d={name:$("f-e-name").value.trim(),function:$("f-e-fn").value.trim(),phone:$("f-e-phone").value.trim(),hireDate:$("f-e-date").value,salary:Number($("f-e-salary").value),status:$("f-e-status").value};if(!d.name){toast("Nom requis.","error");return;}if(isEdit)Object.assign(e,d);else DB.employees.push({id:uid("EMP"),...d,createdAt:new Date().toISOString(),deleted:false});audit(isEdit?"Modification":"Création","Employés",d.name);Storage.save(DB);closeModal();renderEverything();toast("OK.","success");}}]);}
+function editEmployee(id){const e=DB.employees.find(x=>x.id===id);if(e)employeeForm(e);}
+function renderPOS(){renderPOSProducts();renderCart();populateClientSelect();}
+function renderPOSProducts(){const c=$("pos-products");if(!c)return;const q=($("pos-search")?.value||"").toLowerCase().trim();const l=activeItems(DB.products).filter(p=>Number(p.qty)>0&&(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q)));c.innerHTML=l.length?l.map(p=>`<button class="pos-product" type="button" onclick="addToCart('${p.id}')"><strong>${escapeHTML(p.name)}</strong><span>Stock : ${Number(p.qty)}</span><span>${escapeHTML(p.code)}</span><div class="product-price">${money(p.sellPrice)}</div></button>`).join(""):'<div class="empty-state">Aucun produit.</div>';}
+function populateClientSelect(){const s=$("pos-client");if(!s)return;const v=s.value;s.innerHTML='<option value="">Client comptant</option>'+activeItems(DB.clients).map(c=>`<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");s.value=v;}
+function addToCart(pid){const p=DB.products.find(x=>x.id===pid&&!x.deleted);if(!p)return;const ex=cart.find(i=>i.productId===pid);if(ex){if(ex.qty<Number(p.qty))ex.qty++;else{toast("Stock insuffisant.","warning");return;}}else cart.push({productId:pid,name:p.name,qty:1,price:Number(p.sellPrice),buyPrice:Number(p.buyPrice)});renderCart();}
+function renderCart(){const c=$("cart-items");if(!c)return;if(!cart.length){c.innerHTML='<div class="empty-state">Panier vide.</div>';setText("cart-count","0 article");updateCartTotals();return;}const tq=cart.reduce((s,i)=>s+i.qty,0);setText("cart-count",tq+(tq>1?" articles":" article"));c.innerHTML=cart.map((i,idx)=>`<div class="cart-item"><div class="cart-item-header"><div><strong>${escapeHTML(i.name)}</strong><small>${money(i.price)}</small></div><strong>${money(i.price*i.qty)}</strong></div><div class="cart-item-controls"><div class="qty-controls"><button type="button" onclick="changeCartQty(${idx},-1)">−</button><span>${i.qty}</span><button type="button" onclick="changeCartQty(${idx},1)">+</button></div><button class="remove-cart" type="button" onclick="removeFromCart(${idx})">Supprimer</button></div></div>`).join("");updateCartTotals();}
+function changeCartQty(idx,a){const i=cart[idx];if(!i)return;const p=DB.products.find(x=>x.id===i.productId);if(!p)return;const n=i.qty+a;if(n<=0)cart.splice(idx,1);else if(n<=Number(p.qty))i.qty=n;else{toast("Stock insuffisant.","warning");return;}renderCart();}
+function removeFromCart(idx){cart.splice(idx,1);renderCart();}
+function updateCartTotals(){const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);const d=Math.max(0,Number($("pos-discount")?.value)||0);const t=Math.max(0,sub-d);const r=Number(DB.settings.taxRate)||0;const tax=t*r/100,tot=t+tax;setText("cart-subtotal",money(sub));setText("cart-discount-total",money(d));setText("cart-tax",money(tax));setText("cart-total",money(tot));return{sub:sub,disc:d,tax,total:tot};}
+function completeSale(){if(!cart.length){toast("Panier vide.","warning");return;}const t=updateCartTotals();const cid=$("pos-client")?.value||"",pay=$("pos-payment")?.value||"cash";const cli=DB.clients.find(c=>c.id===cid);if(pay==="credit"&&!cli){toast("Client requis pour crédit.","warning");return;}const cost=cart.reduce((s,i)=>s+i.buyPrice*i.qty,0);for(const i of cart){const p=DB.products.find(x=>x.id===i.productId);if(!p||Number(p.qty)<Number(i.qty)){toast("Stock insuffisant : "+i.name,"error");return;}}const sale={id:uid("V"),invoiceNumber:createInvoiceNumber(),date:new Date().toISOString(),clientId:cid||null,clientName:(cli&&cli.name)||"Client comptant",payment:pay,items:JSON.parse(JSON.stringify(cart)),subtotal:t.sub,discount:t.disc,tax:t.tax,total:t.total,costTotal:cost,profit:t.total-cost,deleted:false};cart.forEach(i=>{const p=DB.products.find(x=>x.id===i.productId);if(p){const before=Number(p.qty);p.qty-=i.qty;recordStockMovement(p.id,p.name,"out",i.qty,before,p.qty,"Vente",sale.invoiceNumber);}});DB.sales.unshift(sale);if(cli){cli.purchases=Number(cli.purchases||0)+1;cli.totalPurchases=Number(cli.totalPurchases||0)+t.total;if(pay==="credit")cli.credit=Number(cli.credit||0)+t.total;}DB.invoices.unshift({id:uid("INV"),number:sale.invoiceNumber,saleId:sale.id,date:sale.date,client:sale.clientName,total:sale.total,payment:sale.payment,deleted:false});audit("Nouvelle vente","Point de vente",sale.invoiceNumber+" — "+money(sale.total));cart=[];Storage.save(DB);renderEverything();toast("Vente : "+sale.invoiceNumber,"success");}
+function createInvoiceNumber(){const p=DB.settings.invoicePrefix||"BC-";const n=Number(DB.settings.invoiceNext||1);DB.settings.invoiceNext=n+1;return p+String(n).padStart(6,"0");}
+function renderPurchases(){const tb=$("purchases-table-body");if(!tb)return;const l=activeItems(DB.purchases);tb.innerHTML=l.length?l.map(p=>`<tr><td>${formatDate(p.date)}</td><td>${escapeHTML(p.supplierName)}</td><td>${escapeHTML(p.productName)}</td><td>${p.qty}</td><td>${money(p.unitCost)}</td><td>${money(p.total)}</td><td><button class="table-btn danger" onclick="deleteItem('purchases','${p.id}')">Supprimer</button></td></tr>`).join(""):'<tr><td colspan="7"><div class="empty-state">Aucun achat.</div></td></tr>';}
+function purchaseForm(){const prods=activeItems(DB.products),sups=activeItems(DB.suppliers);if(!prods.length){toast("Créez un produit d'abord.","warning");return;}openModal("Nouvel achat",`<div class="form-grid"><div class="form-group"><label>Produit</label><select id="f-p-product">${prods.map(p=>`<option value="${p.id}">${escapeHTML(p.name)}</option>`).join("")}</select></div><div class="form-group"><label>Fournisseur</label><select id="f-p-supplier">${sups.map(s=>`<option value="${s.id}">${escapeHTML(s.name)}</option>`).join("")}</select></div><div class="form-group"><label>Quantité</label><input type="number" min="1" id="f-p-qty" value="1"></div><div class="form-group"><label>Coût unit.</label><input type="number" min="0" step="0.01" id="f-p-cost" value="0"></div></div>`,[{text:"Annuler",className:"btn btn-secondary",action:closeModal},{text:"Enregistrer",className:"btn btn-primary",action:()=>{const prod=DB.products.find(p=>p.id===$("f-p-product").value);const sup=DB.suppliers.find(s=>s.id===$("f-p-supplier").value);const qty=Number($("f-p-qty").value),cost=Number($("f-p-cost").value);if(!prod||qty<=0||cost<0){toast("Invalide.","error");return;}const total=qty*cost,before=Number(prod.qty);prod.qty+=qty;const pid=uid("ACH");DB.purchases.unshift({id:pid,date:new Date().toISOString(),productId:prod.id,productName:prod.name,supplierId:(sup&&sup.id)||"",supplierName:(sup&&sup.name)||"Fournisseur",qty,unitCost:cost,total,deleted:false});recordStockMovement(prod.id,prod.name,"in",qty,before,prod.qty,"Achat",pid);if(sup){sup.purchases=Number(sup.purchases||0)+1;sup.total=Number(sup.total||0)+total;}DB.finances.unshift({id:uid("FIN"),date:new Date().toISOString(),type:"expense",category:"Achat",description:"Achat "+prod.name,amount:total,reference:prod.code,deleted:false});audit("Achat","Approvisionnement",prod.name+" × "+qty);Storage.save(DB);closeModal();renderEverything();toast("Achat enregistré.","success");}}]);}
+function renderFinances(){const tb=$("finance-table-body");if(!tb)return;const l=activeItems(DB.finances);tb.innerHTML=l.length?l.map(f=>`<tr><td>${formatDate(f.date)}</td><td>${escapeHTML(f.type)}</td><td>${escapeHTML(f.description)}</td><td>${money(f.amount)}</td><td>${escapeHTML(f.category||"-")}</td><td><button class="table-btn danger" onclick="deleteItem('finances','${f.id}')">Supprimer</button></td></tr>`).join(""):'<tr><td colspan="6"><div class="empty-state">Aucune opération.</div></td></tr>';}
+function expenseForm(){openModal("Nouvelle dépense",`<div class="form-grid"><div class="form-group"><label>Catégorie</label><select id="f-e-cat"><option>Achat</option><option>Transport</option><option>Loyer</option><option>Salaire</option><option>Électricité</option><option>Communication</option><option>Autre</option></select></div><div class="form-group"><label>Montant</label><input type="number" min="0" step="0.01" id="f-e-amount" value="0"></div><div class="form-group full"><label>Description</label><input id="f-e-desc"></div></div>`,[{text:"Annuler",className:"btn btn-secondary",action:closeModal},{text:"Enregistrer",className:"btn btn-primary",action:()=>{const a=Number($("f-e-amount").value),d=$("f-e-desc").value.trim();if(a<=0||!d){toast("Complétez.","error");return;}DB.finances.unshift({id:uid("FIN"),date:new Date().toISOString(),type:"expense",category:$("f-e-cat").value,description:d,amount:a,deleted:false});audit("Dépense","Finances",d+" — "+money(a));Storage.save(DB);closeModal();renderEverything();toast("Enregistrée.","success");}}]);}
+function renderInvoices(){const tb=$("invoices-table-body");if(!tb)return;const l=activeItems(DB.invoices);tb.innerHTML=l.length?l.map(i=>`<tr><td><strong>${escapeHTML(i.number)}</strong></td><td>${formatDate(i.date)}</td><td>${escapeHTML(i.client)}</td><td>${money(i.total)}</td><td>${escapeHTML(i.payment)}</td><td><button class="table-btn" onclick="printInvoice('${i.saleId}')">PDF</button></td></tr>`).join(""):'<tr><td colspan="6"><div class="empty-state">Aucune facture.</div></td></tr>';}
+function printInvoice(saleId){
+    const s=DB.sales.find(x=>x.id===saleId);if(!s){toast("Introuvable.","error");return;}
+    const co=escapeHTML(DB.settings.companyName||"BALEDI");
+    const rows=s.items.map(it=>`<tr><td style="padding:8px; border-bottom:1px solid #ddd;">${escapeHTML(it.name)}</td><td style="padding:8px; border-bottom:1px solid #ddd; text-align:center;">${it.qty}</td><td style="padding:8px; border-bottom:1px solid #ddd; text-align:right;">${money(it.price)}</td><td style="padding:8px; border-bottom:1px solid #ddd; text-align:right;">${money(it.price*it.qty)}</td></tr>`).join("");
+    const html = `
+        <div style="font-family: Arial, sans-serif; padding: 40px; color: #111; width: 100%; max-width: 800px; margin: auto;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h1 style="margin: 0; font-size: 28px; color: #4f46e5;">${co}</h1>
+                <p style="margin: 5px 0; color: #666;">${escapeHTML(DB.settings.companyPhone||"")}</p>
+                <p style="margin: 0; color: #666;">${escapeHTML(DB.settings.companyAddress||"")}</p>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #ddd; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <div>
+                    <p><strong>Facture N° :</strong> ${escapeHTML(s.invoiceNumber)}</p>
+                    <p><strong>Date :</strong> ${escapeHTML(formatDateTime(s.date))}</p>
+                </div>
+                <div style="text-align: right;">
+                    <p><strong>Client :</strong> ${escapeHTML(s.clientName)}</p>
+                </div>
+            </div>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <thead>
+                    <tr style="background: #f9fafb;">
+                        <th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Produit</th>
+                        <th style="padding: 10px; text-align: center; border-bottom: 2px solid #ddd;">Qté</th>
+                        <th style="padding: 10px; text-align: right; border-bottom: 2px solid #ddd;">Prix</th>
+                        <th style="padding: 10px; text-align: right; border-bottom: 2px solid #ddd;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+            <div style="text-align: right; margin-top: 30px; font-size: 20px; font-weight: bold;">
+                Total à payer : ${money(s.total)}
+            </div>
+            <div style="margin-top: 50px; text-align: center; color: #888; font-size: 12px;">
+                Merci pour votre confiance !<br>Généré par BALEDI GESTION COMMERCIALE
+            </div>
+        </div>`;
+    const element = document.createElement('div');element.innerHTML = html;
+    const opt = {margin: 0,filename: `Facture_${s.invoiceNumber}.pdf`,image: { type: 'jpeg', quality: 0.98 },html2canvas: { scale: 2 },jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }};
+    html2pdf().set(opt).from(element).save();
+    toast("Téléchargement du PDF en cours...", "success");
+}
+function renderReports(){const c=$("reports-content");if(!c)return;const p=$("report-period")?.value||"monthly";const s=activeItems(DB.sales);let f=s;if(p==="daily")f=s.filter(x=>String(x.date).substring(0,10)===todayISO());if(p==="monthly"){const m=todayISO().substring(0,7);f=s.filter(x=>String(x.date).substring(0,7)===m);}if(p==="yearly"){const y=String(new Date().getFullYear());f=s.filter(x=>String(x.date).substring(0,4)===y);}if(p==="weekly"){const st=new Date();st.setDate(st.getDate()-6);st.setHours(0,0,0,0);f=s.filter(x=>new Date(x.date)>=st);}const rev=f.reduce((a,x)=>a+Number(x.total||0),0);const cost=f.reduce((a,x)=>a+Number(x.costTotal||0),0);c.innerHTML=`<div class="report-header"><h3>Rapport ${p==="daily"?"du jour":p==="weekly"?"hebdomadaire":p==="yearly"?"annuel":"mensuel"}</h3><p>Généré le ${formatDateTime(new Date())}</p></div><div class="report-stat-grid"><div class="report-stat"><span>Ventes</span><strong>${f.length}</strong></div><div class="report-stat"><span>CA</span><strong>${money(rev)}</strong></div><div class="report-stat"><span>Coût</span><strong>${money(cost)}</strong></div><div class="report-stat"><span>Marge</span><strong>${money(rev-cost)}</strong></div></div>`;}
+async function renderMembers(){const tb=$("members-table-body");if(!tb)return;if(Storage.mode!=="firebase"){tb.innerHTML='<tr><td colspan="5"><div class="empty-state">Disponible uniquement en mode Firebase.</div></td></tr>';return;}try{const snap=await firebase.database().ref(`companies/${Storage.companyId}/users`).once("value");const members=snap.val()||{};if(!Object.keys(members).length){tb.innerHTML='<tr><td colspan="5"><div class="empty-state">Aucun membre.</div></td></tr>';return;}const rows=await Promise.all(Object.entries(members).map(async([uid,info])=>{let email=info.email||"",name=info.name||email||uid;try{const u=await firebase.database().ref(`users/${uid}`).once("value");const uu=u.val()||{};email=uu.email||email;name=uu.displayName||name;}catch(e){}const isOwner=info.role==="owner";const sel=`<select onchange="changeMemberRole('${uid}',this.value)" ${isOwner?"disabled":""}><option value="owner" ${info.role==="owner"?"selected":""}>Propriétaire</option><option value="admin" ${info.role==="admin"?"selected":""}>Admin</option><option value="member" ${info.role==="member"?"selected":""}>Membre</option><option value="viewer" ${info.role==="viewer"?"selected":""}>Lecteur</option></select>`;return`<tr><td>${escapeHTML(name)}</td><td>${escapeHTML(email)}</td><td>${sel}</td><td>${formatDate(info.joinedAt)}</td><td>${isOwner?"<span>—</span>":`<button class="table-btn danger" onclick="removeMember('${uid}')">Retirer</button>`}</td></tr>`;}));tb.innerHTML=rows.join("");}catch(e){console.error(e);tb.innerHTML='<tr><td colspan="5"><div class="empty-state">Erreur.</div></td></tr>';}}
+function memberForm(){if(Storage.mode!=="firebase"){toast("Mode Firebase requis.","warning");return;}openModal("Inviter un membre",`<div class="form-grid"><div class="form-group full"><label>Email de l'utilisateur</label><input type="email" id="f-m-email" placeholder="utilisateur@exemple.com" required></div><div class="form-group full"><label>Rôle</label><select id="f-m-role"><option value="admin">Admin</option><option value="member" selected>Membre</option><option value="viewer">Lecteur</option></select></div><div class="form-group full" style="color:var(--muted);font-size:var(--fs-xs);">⚠ L'utilisateur doit s'être connecté au moins une fois à BALEDI.</div></div>`,[{text:"Annuler",className:"btn btn-secondary",action:closeModal},{text:"Ajouter",className:"btn btn-primary",action:async()=>{const email=$("f-m-email").value.trim().toLowerCase();const role=$("f-m-role").value;if(!email){toast("Email requis.","error");return;}const k=emailKey(email);try{const snap=await firebase.database().ref(`emailIndex/${k}`).once("value");const targetUid=snap.val();if(!targetUid){toast("Utilisateur inconnu. Il doit se connecter une fois.","warning");return;}const updates={};updates[`companies/${Storage.companyId}/users/${targetUid}`]={role,joinedAt:new Date().toISOString(),email};updates[`users/${targetUid}/companies/${Storage.companyId}`]={name:Storage.companyName,role};await firebase.database().ref().update(updates);audit("Ajout membre","Membres",email+" ("+role+")");closeModal();renderMembers();toast("Membre ajouté.","success");}catch(e){console.error(e);toast("Erreur.","error");}}}]);}
+async function changeMemberRole(uid,role){if(Storage.mode!=="firebase")return;try{await firebase.database().ref(`companies/${Storage.companyId}/users/${uid}`).update({role});await firebase.database().ref(`users/${uid}/companies/${Storage.companyId}`).update({role});audit("Changement rôle","Membres",uid+" → "+role);toast("Rôle mis à jour.","success");}catch(e){console.error(e);toast("Erreur.","error");}}
+async function removeMember(uid){if(Storage.mode!=="firebase")return;if(!confirm("Retirer ce membre ?"))return;try{await firebase.database().ref(`companies/${Storage.companyId}/users/${uid}`).remove();await firebase.database().ref(`users/${uid}/companies/${Storage.companyId}`).remove();audit("Retrait membre","Membres",uid);renderMembers();toast("Retiré.","success");}catch(e){console.error(e);toast("Erreur.","error");}}
+function renderMovements(){const tb=$("movements-table-body");if(!tb)return;const filter=$("movement-type-filter")?.value||"";let list=activeItems(DB.stockMovements||[]);if(filter)list=list.filter(m=>m.type===filter);const res=paginate(list,"movements");if(!res.items.length){tb.innerHTML='<tr><td colspan="9"><div class="empty-state">Aucun mouvement.</div></td></tr>';renderPager("movements-pagination","movements",res,"renderMovements");return;}const typeLabels={in:"Entrée",out:"Sortie",adjust:"Ajust."};const typeColors={in:"var(--success)",out:"var(--danger)",adjust:"var(--warning)"};tb.innerHTML=res.items.map(m=>`<tr><td>${formatDateTime(m.date)}</td><td><strong>${escapeHTML(m.productName)}</strong></td><td><strong style="color:${typeColors[m.type]||"inherit"}">${typeLabels[m.type]||m.type}</strong></td><td>${m.qty}</td><td>${m.qtyBefore}</td><td>${m.qtyAfter}</td><td>${escapeHTML(m.reason||"-")}</td><td>${escapeHTML(m.ref||"-")}</td><td>${escapeHTML(m.user||"-")}</td></tr>`).join("");renderPager("movements-pagination","movements",res,"renderMovements");}
+function renderAudit(){const tb=$("audit-table-body");if(!tb)return;const res=paginate(DB.audit||[],"audit");if(!res.items.length){tb.innerHTML='<tr><td colspan="6"><div class="empty-state">Aucun événement.</div></td></tr>';renderPager("audit-pagination","audit",res,"renderAudit");return;}tb.innerHTML=res.items.map(a=>`<tr><td>${formatDateTime(a.date)}</td><td>${escapeHTML(a.user)}</td><td>${escapeHTML(a.action)}</td><td>${escapeHTML(a.module)}</td><td>${escapeHTML(a.details)}</td><td><code style="font-size:var(--fs-xs);color:var(--muted);">${escapeHTML((a.hash||"").substring(0,8))}</code></td></tr>`).join("");renderPager("audit-pagination","audit",res,"renderAudit");}
+function deleteItem(col,id){const it=DB[col]?.find(x=>x.id===id);if(!it)return;if(!confirm("Supprimer ? Élément placé en corbeille."))return;it.deleted=true;DB.trash.unshift({id:uid("TR"),originalId:id,collection:col,name:it.name||it.productName||it.description||it.number||it.username||"Élément",deletedAt:new Date().toISOString()});audit("Suppression",col,it.name||it.productName||id);Storage.save(DB);renderEverything();toast("Dans la corbeille.","success");}
+function renderTrash(){const c=$("trash-content");if(!c)return;if(!DB.trash.length){c.innerHTML='<div class="empty-state">Corbeille vide.</div>';return;}c.innerHTML=DB.trash.map(t=>`<div class="trash-item"><strong>${escapeHTML(t.name)}</strong><span>Module : ${escapeHTML(t.collection)}</span><span>Supprimé : ${formatDateTime(t.deletedAt)}</span><div class="trash-actions"><button class="table-btn" onclick="restoreTrash('${t.id}')">Restaurer</button><button class="table-btn danger" onclick="permanentDelete('${t.id}')">Suppr. déf.</button></div></div>`).join("");}
+function restoreTrash(tid){const t=DB.trash.find(x=>x.id===tid);if(!t)return;const o=DB[t.collection]?.find(x=>x.id===t.originalId);if(o)o.deleted=false;DB.trash=DB.trash.filter(x=>x.id!==tid);audit("Restauration",t.collection,t.name);Storage.save(DB);renderEverything();toast("Restauré.","success");}
+function permanentDelete(tid){const t=DB.trash.find(x=>x.id===tid);if(!t)return;if(!confirm("Suppression définitive ?"))return;if(DB[t.collection])DB[t.collection]=DB[t.collection].filter(x=>x.id!==t.originalId);DB.trash=DB.trash.filter(x=>x.id!==tid);audit("Suppr. définitive",t.collection,t.name);Storage.save(DB);renderEverything();toast("Supprimé.","success");}
+function emptyTrash(){if(!DB.trash.length){toast("Déjà vide.","warning");return;}if(!confirm("Vider la corbeille ?"))return;DB.trash.forEach(t=>{if(DB[t.collection])DB[t.collection]=DB[t.collection].filter(x=>x.id!==t.originalId);});DB.trash=[];audit("Corbeille vidée","Administration");Storage.save(DB);renderEverything();toast("Vidée.","success");}
+function loadSettingsForm(){setValue("company-name",DB.settings.companyName);setValue("company-phone",DB.settings.companyPhone);setValue("company-address",DB.settings.companyAddress);setValue("currency",DB.settings.currency);setValue("tax-rate",DB.settings.taxRate);setValue("invoice-prefix",DB.settings.invoicePrefix);}
+function saveSettings(){DB.settings.companyName=$("company-name")?.value.trim()||"BALEDI GESTION COMMERCIALE";DB.settings.companyPhone=$("company-phone")?.value.trim()||"";DB.settings.companyAddress=$("company-address")?.value.trim()||"";DB.settings.currency=$("currency")?.value||"USD";DB.settings.taxRate=Number($("tax-rate")?.value)||0;DB.settings.invoicePrefix=$("invoice-prefix")?.value.trim()||"BC-";Storage.save(DB);audit("Modification","Paramètres","Config");renderEverything();toast("Enregistré.","success");}
+function exportBackup(){const d=JSON.parse(JSON.stringify(DB));(d.users||[]).forEach(u=>{delete u.password;delete u.passwordHash;delete u.salt;});const blob=new Blob([JSON.stringify(d,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="BALEDI_GC_BACKUP_"+todayISO()+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);audit("Export","Sauvegarde","JSON");toast("Exporté.","success");}
+function importBackup(file){if(!file)return;const r=new FileReader();r.onload=async e=>{try{const imp=JSON.parse(e.target.result);if(!imp||typeof imp!=="object")throw new Error("Format");if(!confirm("Remplacer les données ?"))return;DB=deepMerge(cloneDefault(),imp);Storage.save(DB);audit("Import","Sauvegarde","JSON");renderEverything();toast("Importé.","success");}catch(err){console.error(err);toast("Fichier invalide.","error");}};r.readAsText(file);}
+function resetDatabase(){if(!confirm("ATTENTION : tout sera supprimé."))return;if(!confirm("Confirmer ?"))return;DB=cloneDefault();cart=[];audit("Réinitialisation","Système","Base réinitialisée");Storage.save(DB);renderEverything();toast("Réinitialisé.","success");}
+function filterProducts(){const q=($("product-search")?.value||"").toLowerCase().trim();const cat=$("product-category-filter")?.value||"",stock=$("product-stock-filter")?.value||"";const tb=$("products-table-body");if(!tb)return;const l=activeItems(DB.products).filter(p=>{const t=(p.name+" "+p.code+" "+p.category).toLowerCase();if(q&&!t.includes(q))return false;if(cat&&p.category!==cat)return false;if(stock==="normal"&&Number(p.qty)<=Number(p.minStock))return false;if(stock==="low"&&!(Number(p.qty)>0&&Number(p.qty)<=Number(p.minStock)))return false;if(stock==="out"&&Number(p.qty)>0)return false;return true;});_pageState["products"]={page:0};const res=paginate(l,"products");tb.innerHTML=res.items.length?res.items.map(p=>`<tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.code)}</td><td>${escapeHTML(p.category)}</td><td>${money(p.buyPrice)}</td><td>${money(p.sellPrice)}</td><td>${p.qty}</td><td>${p.minStock}</td><td>${escapeHTML(p.supplier)}</td><td><div class="table-actions"><button class="table-btn" onclick="editProduct('${p.id}')">Modifier</button><button class="table-btn danger" onclick="deleteItem('products','${p.id}')">Supprimer</button></div></td></tr>`).join(""):'<tr><td colspan="9"><div class="empty-state">Aucun résultat.</div></td></tr>';renderPager("products-pagination","products",res,"filterProducts");}
+function filterClients(){const q=($("client-search")?.value||"").toLowerCase().trim();const tb=$("clients-table-body");if(!tb)return;const l=activeItems(DB.clients).filter(c=>(c.name+" "+(c.phone||"")).toLowerCase().includes(q));_pageState["clients"]={page:0};const res=paginate(l,"clients");tb.innerHTML=res.items.length?res.items.map(c=>`
+    <tr>
+        <td><strong>${escapeHTML(c.name)}</strong></td>
+        <td>${escapeHTML(c.phone)}</td>
+        <td>${escapeHTML(c.address)}</td>
+        <td>${c.purchases}</td>
+        <td>${money(c.totalPurchases)}</td>
+        <td><strong style="color:${Number(c.credit)>0?"var(--danger)":"var(--success)"}">${money(c.credit)}</strong></td>
+        <td>
+            <div class="table-actions">
+                ${Number(c.credit)>0 ? `<button class="table-btn" style="color:var(--success);border-color:var(--success)" onclick="payCredit('${c.id}')">Encaisser dette</button>` : ''}
+                <button class="table-btn" onclick="editClient('${c.id}')">Modifier</button>
+                <button class="table-btn danger" onclick="deleteItem('clients','${c.id}')">Supprimer</button>
+            </div>
+        </td>
+    </tr>`).join(""):'<tr><td colspan="7"><div class="empty-state">Aucun résultat.</div></td></tr>';renderPager("clients-pagination","clients",res,"filterClients");}
+function renderTopProducts(){const c=$("top-products");if(!c)return;const t={};activeItems(DB.sales).forEach(s=>(s.items||[]).forEach(i=>{if(!t[i.productId])t[i.productId]={name:i.name,qty:0};t[i.productId].qty+=Number(i.qty);}));const r=Object.values(t).sort((a,b)=>b.qty-a.qty).slice(0,5);c.innerHTML=r.length?r.map(x=>`<div class="ranking-item"><div><strong>${escapeHTML(x.name)}</strong><span>Qté vendue</span></div><strong>${x.qty}</strong></div>`).join(""):'<div class="empty-state">Aucune vente.</div>';}
+function renderRecentSales(){const c=$("recent-sales");if(!c)return;const l=activeItems(DB.sales).slice(0,6);c.innerHTML=l.length?l.map(s=>`<div class="recent-item"><div><strong>${escapeHTML(s.invoiceNumber)}</strong><span>${escapeHTML(s.clientName)}</span></div><strong>${money(s.total)}</strong></div>`).join(""):'<div class="empty-state">Aucune vente.</div>';}
+function renderSalesChart(){const cv=$("sales-chart");if(!cv)return;const ctx=cv.getContext("2d");if(!ctx)return;const days=Number($("sales-chart-period")?.value||30);const w=cv.clientWidth||600,h=cv.clientHeight||280,r=window.devicePixelRatio||1;cv.width=w*r;cv.height=h*r;ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);const pts=[],step=days<=7?1:days<=30?3:10;for(let i=days-1;i>=0;i-=step){const d=new Date();d.setDate(d.getDate()-i);const k=d.toISOString().substring(0,10);const tot=DB.sales.filter(s=>String(s.date).substring(0,10)===k).reduce((a,s)=>a+Number(s.total||0),0);pts.push({label:d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}),total:tot});}if(!pts.length)return;const max=Math.max(...pts.map(p=>p.total),1),L=Math.round(w*0.06),R=Math.round(w*0.02),T=Math.round(h*0.06),B=Math.round(h*0.12);const cw=w-L-R,ch=h-T-B,cs=getComputedStyle(document.body);ctx.strokeStyle=cs.getPropertyValue("--border");ctx.lineWidth=1;for(let i=0;i<=4;i++){const y=T+ch*i/4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();}const p=cs.getPropertyValue("--accent");ctx.strokeStyle=p;ctx.lineWidth=Math.max(2,w/300);ctx.beginPath();pts.forEach((pt,i)=>{const x=L+cw*i/Math.max(1,pts.length-1);const y=T+ch-(pt.total/max)*ch;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();ctx.fillStyle=p;pts.forEach((pt,i)=>{const x=L+cw*i/Math.max(1,pts.length-1),y=T+ch-(pt.total/max)*ch;ctx.beginPath();ctx.arc(x,y,Math.max(3,w/200),0,Math.PI*2);ctx.fill();ctx.fillStyle=cs.getPropertyValue("--muted");ctx.font=`${Math.max(9,w/70)}px Inter,sans-serif`;ctx.textAlign="center";ctx.fillText(pt.label,x,h-6);ctx.fillStyle=p;});}
+function openModal(title,body,buttons=[]){const m=$("app-modal");if(!m)return;setText("modal-title",title);$("modal-body").innerHTML=body;const f=$("modal-footer");f.innerHTML="";buttons.forEach(b=>{const el=document.createElement("button");el.type="button";el.className=b.className||"btn btn-secondary";el.textContent=b.text;el.addEventListener("click",b.action);f.appendChild(el);});m.classList.remove("hidden");m.setAttribute("aria-hidden","false");}
+function closeModal(){$("app-modal").classList.add("hidden");$("app-modal").setAttribute("aria-hidden","true");}
+const runGlobalSearch=debounce(function(){const q=$("global-search")?.value.toLowerCase().trim();if(!q)return;const p=activeItems(DB.products).find(x=>x.name.toLowerCase().includes(q)||x.code.toLowerCase().includes(q));if(p){navigate("produits");const s=$("product-search");if(s){s.value=q;filterProducts();}return;}const c=activeItems(DB.clients).find(x=>x.name.toLowerCase().includes(q)||(x.phone||"").toLowerCase().includes(q));if(c){navigate("clients");const s=$("client-search");if(s){s.value=q;filterClients();}}},250);
+
+// --- NOUVELLE FONCTION : RENDU DE LA PAGE AIDE ---
+function renderHelp() {
+    const companyName = (DB && DB.settings && DB.settings.companyName) || "mon entreprise";
+    const phone = "243977300472"; // Ton numéro
+    
+    // Message WhatsApp pour le support
+    const supportMsg = `Bonjour Ingénieur BALEDI, je suis le gérant de l'entreprise "${companyName}". J'ai besoin d'assistance technique sur mon logiciel de gestion.`;
+    if($("wa-support-btn")) $("wa-support-btn").href = `https://wa.me/${phone}?text=${encodeURIComponent(supportMsg)}`;
+    
+    // Message WhatsApp pour l'abonnement
+    const abonnementMsg = `Bonjour Ingénieur BALEDI, je suis le gérant de l'entreprise "${companyName}". Je souhaite procéder au renouvellement de mon abonnement BALEDI et connaître les modalités de paiement.`;
+    if($("wa-abonnement-btn")) $("wa-abonnement-btn").href = `https://wa.me/${phone}?text=${encodeURIComponent(abonnementMsg)}`;
+}
+// --------------------------------------------------
+
+function renderEverything(){calculateDashboard();renderAlerts();renderProducts();renderPOS();renderPurchases();renderClients();renderSuppliers();renderEmployees();renderFinances();renderInvoices();renderReports();renderAudit();renderTrash();renderTopProducts();renderRecentSales();renderSalesChart();renderMovements();loadSettingsForm();if(Storage.mode==="firebase")renderMembers();}
+function renderCurrentSection(){switch(currentSection){case"dashboard":calculateDashboard();renderAlerts();renderTopProducts();renderRecentSales();renderSalesChart();break;case"pos":renderPOS();break;case"produits":renderProducts();break;case"mouvements":renderMovements();break;case"achats":renderPurchases();break;case"clients":renderClients();break;case"fournisseurs":renderSuppliers();break;case"finances":calculateDashboard();renderFinances();break;case"employes":renderEmployees();break;case"factures":renderInvoices();break;case"rapports":renderReports();break;case"alertes":renderAlerts();break;case"aide":renderHelp();break;case"membres":renderMembers();break;case"audit":renderAudit();break;case"corbeille":renderTrash();break;case"parametres":loadSettingsForm();break;}}
+function initEvents(){$("new-product")?.addEventListener("click",()=>productForm());$("new-client")?.addEventListener("click",()=>clientForm());$("new-supplier")?.addEventListener("click",()=>supplierForm());$("new-purchase")?.addEventListener("click",purchaseForm);$("new-expense")?.addEventListener("click",expenseForm);$("new-employee")?.addEventListener("click",()=>employeeForm());$("new-member")?.addEventListener("click",memberForm);$("verify-audit")?.addEventListener("click",verifyAuditIntegrity);$("modal-close")?.addEventListener("click",closeModal);$("app-modal")?.addEventListener("click",e=>{if(e.target.id==="app-modal")closeModal();});$("clear-cart")?.addEventListener("click",()=>{if(!cart.length)return;if(confirm("Vider ?")){cart=[];renderCart();}});$("complete-sale")?.addEventListener("click",completeSale);$("pos-search")?.addEventListener("input",renderPOSProducts);$("pos-discount")?.addEventListener("input",updateCartTotals);$("dashboard-refresh")?.addEventListener("click",()=>{renderEverything();toast("Actualisé.","success");});$("sales-chart-period")?.addEventListener("change",renderSalesChart);$("product-search")?.addEventListener("input",filterProducts);$("product-category-filter")?.addEventListener("change",filterProducts);$("product-stock-filter")?.addEventListener("change",filterProducts);$("client-search")?.addEventListener("input",filterClients);$("movement-type-filter")?.addEventListener("change",()=>{_pageState["movements"]={page:0};renderMovements();});$("report-period")?.addEventListener("change",renderReports);$("generate-report")?.addEventListener("click",renderReports);$("print-report")?.addEventListener("click",()=>window.print());$("refresh-alerts")?.addEventListener("click",()=>{renderAlerts();toast("Actualisé.","success");});$("empty-trash")?.addEventListener("click",emptyTrash);$("save-settings")?.addEventListener("click",saveSettings);$("export-backup")?.addEventListener("click",exportBackup);$("import-file")?.addEventListener("change",e=>importBackup(e.target.files[0]));$("reset-database")?.addEventListener("click",resetDatabase);$("global-search")?.addEventListener("input",runGlobalSearch);window.addEventListener("resize",debounce(renderSalesChart,200));window.addEventListener("orientationchange",debounce(renderSalesChart,300));}
+async function init(){initFirebase();initTheme();initNavigation();initEvents();const saved=await loadSession();if(saved&&saved.mode==="firebase"&&FIREBASE_READY&&firebase.apps.length){session=saved;if(saved.companyId){Storage.mode="firebase";Storage.companyId=saved.companyId;Storage.companyName=saved.companyName;DB=await Storage.load();(DB.audit||[]).forEach(a=>_syncedAudit.add(a.id));showApplication();}else showLogin();}else if(saved&&saved.mode==="local"){session=saved;Storage.mode="local";DB=await Storage.load();await migrateLocalDB();showApplication();}else showLogin();initLogin();}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
