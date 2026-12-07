@@ -1,0 +1,15 @@
+{
+  "name": "BALEDI Gestion Commerciale",
+  "short_name": "BALEDI GESTION",
+  "start_url": "./BALEDI_GESTION_COMMERCIALE.HTML",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='central' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='320' fill='%23ffffff' letter-spacing='-15'%3EB%3C/text%3E%3Ccircle cx='380' cy='380' r='30' fill='%2310b981'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
